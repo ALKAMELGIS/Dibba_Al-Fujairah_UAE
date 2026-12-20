@@ -34,7 +34,7 @@ html[lang=ar] header .brand{letter-spacing:0}
 header nav{display:flex;gap:26px;align-items:center;font:500 15px var(--sans)}
 header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
 header nav #langb{border:0;background:none;font:500 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
-.mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;gap:8px}
+.mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:600px}
 .mtog button{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
 .mtog button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
 .copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-54%);width:min(560px,44vw);z-index:3}
@@ -131,12 +131,17 @@ q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2
 q("#cite").innerHTML=T("<b>Cite</b><br><span dir='ltr' style='display:block;text-align:left'><b>Mohamed A. Alkamel<sup>a,*</sup>, Hassan Salem Al Yamahi<sup>b</sup>, Awatf Al Dhanhani<sup>b</sup>, Amna Al Kaabi<sup>b</sup>, Mona Alyamahi<sup>b</sup>, Saeed Alyamahi<sup>b</sup>, Ahmed Ali<sup>b</sup>, Roaa Gamar<sup>c</sup>, Rami Abdullah<sup>b</sup>, Huda Al Suraidi<sup>b</sup>, Maryam Al Dhanhani<sup>b</sup></b>.<br>Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.</span>",
   "<b>الاستشهاد</b><br><span dir='ltr' style='display:block;text-align:left'><b>Mohamed A. Alkamel<sup>a,*</sup>, Hassan Salem Al Yamahi<sup>b</sup>, Awatf Al Dhanhani<sup>b</sup>, Amna Al Kaabi<sup>b</sup>, Mona Alyamahi<sup>b</sup>, Saeed Alyamahi<sup>b</sup>, Ahmed Ali<sup>b</sup>, Roaa Gamar<sup>c</sup>, Rami Abdullah<sup>b</sup>, Huda Al Suraidi<sup>b</sup>, Maryam Al Dhanhani<sup>b</sup></b>.<br>Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد للنشر، 2026.</span>");
 q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات: CC BY 4.0 · الشيفرة: MIT<br>بيانات السكان: WorldPop 2020. يمثل نطاق الغبار قاعدة فرز أولية، ولا يُعدّ نموذجًا لانتشار الملوثات.");
-const MODES=[["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["R","Dust reach","مدى وصول الغبار"]];let mode="E",D,proj,hexes,fac,auto=null;
+const MODES=[["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["R","Dust reach","مدى وصول الغبار"],["suit_S","Suitability index S","مؤشر الملاءمة S"],["ndvi","NDVI","مؤشر NDVI"],["lulc","Land cover","الغطاء الأرضي"],["dem","Elevation","الارتفاع"],["slope","Slope","الانحدار"],["img","Satellite","صور فضائية"]];let CAT=null,gRas,gImg,gVec;let mode="E",D,proj,hexes,fac,auto=null;
 q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
 q("#mtog").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;auto&&clearInterval(auto);auto=null;paint()});
 const H0=()=>getComputedStyle(document.documentElement).getPropertyValue("--hex0").trim();
 function paint(dur){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));const h0=H0();
-  hexes.transition().duration(dur??700).attr("fill",h=>mode==="E"?(h.ec?DB.ecol(h.ec):h0):mode==="S"?(h.sc?DB.scol(h.sc):h0):(h.f>.3?DB.rcol(h.rc):h0));
+  const hx=["E","S","R"].includes(mode);hexes.transition().duration(dur??700).attr("fill-opacity",hx?.9:0).style("stroke-opacity",hx?1:0);
+  if(hx)hexes.transition().duration(dur??700).attr("fill",h=>mode==="E"?(h.ec?DB.ecol(h.ec):h0):mode==="S"?(h.sc?DB.scol(h.sc):h0):(h.f>.3?DB.rcol(h.rc):h0)).attr("fill-opacity",.9);
+  gImg.style("display",mode==="img"?null:"none");if(mode==="img"&&gImg.selectAll("image").empty())tileImg();
+  gRas.selectAll("image").transition().duration(500).style("opacity",function(){return this.dataset.id===mode?.95:0});
+  if(CAT&&!hx&&mode!=="img"&&gRas.select(`image[data-id="${mode}"]`).empty()){const R=CAT.rasters.find(r=>r.id===mode);const [x0,y0]=proj([R.b[0],R.b[3]]),[x1,y1]=proj([R.b[2],R.b[1]]);
+    gRas.append("image").attr("data-id",R.id).attr("href","data/"+R.src).attr("x",x0).attr("y",y0).attr("width",x1-x0).attr("height",y1-y0).attr("preserveAspectRatio","none").style("opacity",0).transition().duration(500).style("opacity",.95)}
   fac.selectAll("*").remove();const P=D.byId.Existing;let [x,y]=proj(P.xy);
   if(mode!=="E")["A1","A2","A3"].forEach(k=>{const [a,b]=proj(D.byId[k].xy);DB.star(fac,a,b,{rec:1,area:200})});
   if(mode==="R"){const [a,b]=proj(D.byId.D1.xy);DB.star(fac,a,b,{rec:1,area:260,col:C.GD})}
@@ -160,8 +165,14 @@ DB.load("").then(d=>{D=d;const k=D.kpi;
   const f=svg.append("defs").append("filter").attr("id","gl").attr("x","-20%").attr("y","-20%").attr("width","140%").attr("height","140%");
   f.append("feGaussianBlur").attr("stdDeviation",7).attr("result","b");const m=f.append("feMerge");m.append("feMergeNode").attr("in","b");m.append("feMergeNode").attr("in","SourceGraphic");
   svg.append("path").datum(D.loc).attr("d",path).style("fill","var(--hex0)").style("stroke","var(--ink3)").attr("stroke-width",1.2);
+  svg.append("clipPath").attr("id","cl").append("path").datum(D.loc).attr("d",path);gImg=svg.append("g").style("display","none").attr("clip-path","url(#cl)");gRas=svg.append("g");
   hexes=svg.append("g").attr("filter","url(#gl)").selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).style("stroke","var(--bg)").attr("stroke-width",.5).attr("fill",H0());
-  fac=svg.append("g");paint();let i=1;auto=setInterval(()=>{mode=MODES[i++%3][0];paint()},4200);window.READY=1});
+  gVec=svg.append("g").style("pointer-events","none");
+  fetch("data/layers/roads.geojson").then(r=>r.json()).then(J=>gVec.selectAll("path").data(J.features).join("path").attr("d",path).attr("fill","none").attr("stroke","#f6a623").attr("stroke-opacity",.55).attr("stroke-width",f=>({trunk:1.6,primary:1.3,secondary:.9}[f.properties.class]||.5)));
+  window.tileImg=()=>{const S=proj.scale(),[tx,ty]=proj.translate(),z=Math.min(16,Math.ceil(Math.log2(2*Math.PI*S/256))),n=2**z,ts=2*Math.PI*S/n,ox=tx-Math.PI*S,oy=ty-Math.PI*S;
+    for(let i=Math.floor(-ox/ts);i<=Math.floor((r.width-ox)/ts);i++)for(let j=Math.floor(-oy/ts);j<=Math.floor((r.height-oy)/ts);j++)gImg.append("image").attr("href",`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`).attr("x",ox+i*ts).attr("y",oy+j*ts).attr("width",ts+.5).attr("height",ts+.5)};
+  fetch("data/layers/layers.json").then(r=>r.json()).then(c=>CAT=c);
+  fac=svg.append("g");paint();let i=1;auto=setInterval(()=>{mode=MODES[i++%MODES.length][0];if(!CAT&&!["E","S","R","img"].includes(mode))return;paint()},4200);window.READY=1});
 </script>
 </body>
 </html>
