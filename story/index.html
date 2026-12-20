@@ -98,7 +98,7 @@ const GRP={"G1 Population & receptors":["Population & receptors","السكان �
 const STEPS=[
  {k:["Dibba Al Fujairah","دبا الفجيرة"],t:["A town that grew towards its cement plant.","امتداد عمراني نحو مصنع الإسمنت."],
   b:["The Ghob cement plant, with two kilns and <b>4.0 Mt</b> of clinker a year, has worked on the edge of Dibba since <b>1979</b>. The study area is the municipality's <b>51</b> zones, <b>552 km²</b> between the Hajar Mountains and the Gulf of Oman. Each hexagon is 400 m across, shaded by population.",
-     "يعمل مصنع إسمنت غب بفرنين وبطاقة إنتاجية تبلغ <b>4.0</b> ملايين طن من الكلنكر سنويًا على أطراف دبا منذ عام <b>1979</b>. تشمل منطقة الدراسة المناطق البلدية الـ<b>51</b> بمساحة <b>552 كم²</b> بين جبال الحجر وخليج عُمان. يبلغ قطر كل خلية سداسية 400 م، وتُظلَّل وفق الكثافة السكانية."],
+     "يعمل مصنع إسمنت الغوب بفرنين وبطاقة إنتاجية تبلغ <b>4.0</b> ملايين طن من الكلنكر سنويًا على أطراف دبا منذ عام <b>1979</b>. تشمل منطقة الدراسة المناطق البلدية الـ<b>51</b> بمساحة <b>552 كم²</b> بين جبال الحجر وخليج عُمان. يبلغ قطر كل خلية سداسية 400 م، وتُظلَّل وفق الكثافة السكانية."],
   s:{view:"dibba",hex:"pop",fac:"plant"},key:()=>[{c:C.blue,b:"1979",l:T("plant in operation","بدء تشغيل المصنع")},{c:"#7d8892",b:"552 km²",l:T("study area, 51 zones","مساحة منطقة الدراسة، 51 منطقة بلدية")},{c:"#b9c2c9",b:DB.fint(d3.sum(D.hex,h=>h.p)),l:T("residents, WorldPop 2020","نسمة، WorldPop 2020")}]},
  {k:["Neighbours","المستقبِلات الحساسة"],t:["Nearly ten thousand people live within 5 km.","نحو عشرة آلاف نسمة ضمن نطاق 5 كم."],
   b:["Settlements now reach the plant's fence. <b>{P3}</b> residents live within 3 km and <b>{P5}</b> within 5 km, and Dibba town centre is <b>6.9 km</b> away.",
@@ -151,7 +151,7 @@ const STEPS=[
  {k:["Your turn","الاستكشاف التفاعلي"],t:["Move the plant yourself.","محاكاة نقل المصنع."],
   b:["Open the interactive map, switch layers, and place the plant at any candidate to see its dust zone and the residents inside it.",
      "تتيح الخريطة التفاعلية عرض الطبقات الموضوعية، ووضع المصنع في أي موقع مرشح، لتقدير نطاق انتشار غباره وعدد السكان المتأثرين."],
-  s:{view:"dibba",hex:"R",fac:"all",zones:["Existing","D1"]},ends:1,key:()=>[{c:C.RD,b:DB.fint(D.kpi.rrE),l:T("today, Ghob","الوضع الراهن، غب")},{c:C.OR,b:DB.fint(D.kpi.rrA2),l:T("Case 3, A2 next door","السيناريو 3، الموقع المجاور A2")},{c:C.YE,b:DB.fint(D.kpi.rrD1),l:T("Case 2, best inside Dibba","السيناريو 2، الأفضل داخل دبا")},{c:C.GD,b:"0",l:T("Case 1 and P1, inland","السيناريو 1 وP1، المناطق الداخلية")}]}
+  s:{view:"dibba",hex:"R",fac:"all",zones:["Existing","D1"]},ends:1,key:()=>[{c:C.RD,b:DB.fint(D.kpi.rrE),l:T("today, Ghob","الوضع الراهن، الغوب")},{c:C.OR,b:DB.fint(D.kpi.rrA2),l:T("Case 3, A2 next door","السيناريو 3، الموقع المجاور A2")},{c:C.YE,b:DB.fint(D.kpi.rrD1),l:T("Case 2, best inside Dibba","السيناريو 2، الأفضل داخل دبا")},{c:C.GD,b:"0",l:T("Case 1 and P1, inland","السيناريو 1 وP1، المناطق الداخلية")}]}
 ];
 const fillText=s=>s.replace(/\{(\w+)\}/g,(m,k)=>({P3:DB.fint(D.byId.Existing.p3),P5:DB.fint(D.byId.Existing.p5),KW:K.W,KE:K.ESE,CR:K.cr,F1:K.feasS1,F2:K.feasS2,A2R:DB.fint(K.rrA2),ER:DB.fint(K.rrE),SH:K.shared,D1R:DB.fint(K.rrD1),DFR:K.dfReg,PK:K.permKm2})[k]??m);
 

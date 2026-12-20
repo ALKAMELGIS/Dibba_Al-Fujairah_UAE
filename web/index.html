@@ -233,7 +233,7 @@ function legend(){if(!CAT)return;let h="";
 
 function update(){const s=D.byId[site],ex=D.byId.Existing;q("#big").textContent=fint(s.rr);const g=q("#gauge");g.style.width=Math.max(1.5,s.rr/ex.rr*100)+"%";g.style.background=RCOL(s.rr);
   const red=1-s.rr/ex.rr;q("#sub").innerHTML=T(`residents inside the dust zone of a plant at <b>${s.en}</b>`,`نسمة داخل نطاق الغبار لمصنع في <b>${s.ar}</b>`)+(site!=="Existing"?` · <b>${ltr((red>=0?"−":"+")+Math.abs(Math.round(red*100))+"%")}</b> ${T("vs today","مقارنة بالوضع الراهن")}`:"");
-  const f=[[T("Suitability S","درجة الملاءمة S"),s.S??"–"],[T("Slope","الانحدار"),(s.slope??"–")+" %"],[T("Distance from Ghob","المسافة من غب"),site==="Existing"?"–":(d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
+  const f=[[T("Suitability S","درجة الملاءمة S"),s.S??"–"],[T("Slope","الانحدار"),(s.slope??"–")+" %"],[T("Distance from Ghob","المسافة من الغوب"),site==="Existing"?"–":(d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
     s.kind==="alt"?[T("Exposure index change","التغير في مؤشر التعرّض"),"−"+s.peir+"%"]:s.kind==="existing"?[T("Residents within 5 km","السكان ضمن 5 كم"),fint(s.p5)]:[T("Worst point of footprint","أعلى قيمة داخل الموقع"),fint(s.rw)]];
   q("#facts").innerHTML=f.map(([a,b])=>`<div><b>${ltr(b)}</b>${a}</div>`).join("");
   q("#sites").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===site));
@@ -244,11 +244,11 @@ function update(){const s=D.byId[site],ex=D.byId.Existing;q("#big").textContent=
 function drawFac(){gFac.selectAll("*").remove();const k=zt.k;
   SITES.forEach(id=>{const s=D.byId[id];const [x,y]=proj(s.xy);const G=gFac.append("g").attr("transform",`translate(${x},${y}) scale(${1/k})`).style("cursor","pointer");
     if(id==="Existing")DB.plant(G,0,0,{size:15});else DB.star(G,0,0,{rec:1,area:id===site?420:240,col:id===site?"#3aa0ff":C.rec});
-    G.append("text").attr("x",12).attr("y",-10).style("font","700 13px var(--sans)").style("fill","var(--ink)").style("stroke","var(--bg)").attr("paint-order","stroke").attr("stroke-width",4).text(id==="Existing"?T("Ghob","غب"):id);
+    G.append("text").attr("x",12).attr("y",-10).style("font","700 13px var(--sans)").style("fill","var(--ink)").style("stroke","var(--bg)").attr("paint-order","stroke").attr("stroke-width",4).text(id==="Existing"?T("Ghob","الغوب"):id);
     G.on("click",()=>{site=id;update()}).on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${T("Residents in dust zone","السكان داخل نطاق الغبار")}: ${fint(s.rr)}`)).on("pointerleave",untip)})}
 
 function buildPanels(){
-  q("#sites").innerHTML=SITES.map(id=>{const s=D.byId[id];return `<button type="button" data-v="${id}"><span>${id==="Existing"?T("Ghob","غب"):id}</span><span class="bar"><i style="width:${Math.max(2,s.rr/2900*100)}%;background:${RCOL(s.rr)}"></i></span><em>${fint(s.rr)}</em></button>`}).join("");
+  q("#sites").innerHTML=SITES.map(id=>{const s=D.byId[id];return `<button type="button" data-v="${id}"><span>${id==="Existing"?T("Ghob","الغوب"):id}</span><span class="bar"><i style="width:${Math.max(2,s.rr/2900*100)}%;background:${RCOL(s.rr)}"></i></span><em>${fint(s.rr)}</em></button>`}).join("");
   q("#sites").querySelectorAll("button").forEach(b=>b.onclick=()=>{site=b.dataset.v;update()});
   q("#hexopts").innerHTML=HEX.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
   q("#hexopts").querySelectorAll("button").forEach(b=>b.onclick=()=>{hexMode=b.dataset.v;mxSel=null;q("#mx").querySelectorAll(".c").forEach(x=>x.classList.remove("on"));q("#mxsel").textContent="";paintHex()});

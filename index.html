@@ -107,7 +107,7 @@ q("#brand").textContent=T("Dibba · Cement relocation","دبا · إعادة ت�
 q("#kick").textContent=T("Dibba Al Fujairah · UAE · since 1979","دبا الفجيرة · الإمارات العربية المتحدة · منذ عام 1979");
 q("#h1").innerHTML=T("Moving a cement plant <em>away from its dust</em>","إعادة توطين مصنع إسمنت <em>بعيدًا عن نطاق غباره</em>");
 q("#dek").innerHTML=T("The Ghob plant has operated since 1979 and Dibba has grown towards it: <b>2,900</b> residents now live inside its dust zone. Eighteen criteria, ten years of winds and a dust-reach test show where it could go, and which move actually keeps dust away from homes.",
-  "يعمل مصنع إسمنت غب منذ عام 1979، وقد أدى الامتداد العمراني لمدينة دبا نحوه إلى وقوع <b>2,900</b> نسمة داخل نطاق انتشار غباره. تعتمد الدراسة تحليلًا مكانيًا متعدد المعايير يضم ثمانية عشر معيارًا، وبيانات رياح ساعية لعشر سنوات، واختبارًا لمدى وصول الغبار، لتحديد المواقع الملائمة لإعادة توطين المصنع، وتقييم مدى قدرة كل بديل على إبعاد الغبار عن المناطق السكنية.");
+  "يعمل مصنع إسمنت الغوب منذ عام 1979، وقد أدى الامتداد العمراني لمدينة دبا نحوه إلى وقوع <b>2,900</b> نسمة داخل نطاق انتشار غباره. تعتمد الدراسة تحليلًا مكانيًا متعدد المعايير يضم ثمانية عشر معيارًا، وبيانات رياح ساعية لعشر سنوات، واختبارًا لمدى وصول الغبار، لتحديد المواقع الملائمة لإعادة توطين المصنع، وتقييم مدى قدرة كل بديل على إبعاد الغبار عن المناطق السكنية.");
 q("#by").textContent=T("Mohamed A. Alkamel et al. · GIS-MCDA, AHP and ERA5 wind analysis","محمد أ. الكامل وآخرون · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي (AHP)، وبيانات رياح ERA5");
 q("#bStory").innerHTML=T("Read the story","ابدأ العرض السردي")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
 q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
@@ -147,7 +147,7 @@ DB.load("").then(d=>{D=d;const k=D.kpi;
    [DB.fint(k.rrE),"#ff4b3e","residents inside its dust zone today","نسمة داخل نطاق انتشار غباره حاليًا"],
    ["−95%","#f6a623",`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} نسمة متأثرة`],
    ["0","#38c172","at the permanent site P1, 35 km inland","نسمة متأثرة في الموقع الدائم P1 (على بُعد 35 كم)"]].map(([b,c,e,a])=>`<div class="kpi"><b><bdi dir="ltr">${b}</bdi></b><div class="bar" style="background:${c}"></div><span>${T(e,a)}</span></div>`).join("");
-  const B=[["Today · Ghob","الوضع الراهن · غب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","السيناريو 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% منهم متأثرون بالمصنع الحالي`],
+  const B=[["Today · Ghob","الوضع الراهن · الغوب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","السيناريو 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% منهم متأثرون بالمصنع الحالي`],
    ["Case 2 · D1","السيناريو 2 · D1",k.rrD1,"#f6c500","−95%, best inside Dibba","انخفاض بنسبة 95%، الأفضل داخل دبا"],["Case 1 · R1","السيناريو 1 · R1",0,"#38c172","outside Dibba","خارج حدود دبا"],["Permanent · P1","الموقع الدائم · P1",0,"#38c172","robust to settlement growth","يظل صالحًا مع التوسع العمراني"]];
   q("#bars").innerHTML=B.map(([e,a,v,c,ne,na])=>`<div class="row"><span>${T(e,a)}</span><div class="t"><i data-w="${Math.max(1.5,v/k.rrE*100)}" style="background:${c}"></i></div><b>${DB.fint(v)}</b>${ne?`<small>${T(ne,na)}</small>`:""}</div>`).join("");
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){q("#bars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}),{threshold:.3});io.observe(q("#bars"));

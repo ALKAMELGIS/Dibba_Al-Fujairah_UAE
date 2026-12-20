@@ -49,7 +49,7 @@ D['hex'] = [dict(g=ring(g), p=round(r['pop']), e=round(float(r.E), 1), ec=int(r.
             for g, (_, r) in zip(Hw.geometry, H.iterrows())]
 # sites
 S = R['sites']; ll = lambda x, y: [r5(v) for v in gpd.GeoSeries([Point(x, y)], crs=32640).to_crs(4326).iloc[0].coords[0]]
-names = {'Existing': ['Ghob cement plant', 'مصنع إسمنت غب'], 'A1': ['A1 · Al Busseira', 'A1 · البصيرة'], 'A2': ['A2 · next to the plant', 'A2 · بجوار المصنع'], 'A3': ['A3 · Dhaher Al Safwa', 'A3 · ظاهر الصفوة']}
+names = {'Existing': ['Ghob cement plant', 'مصنع إسمنت الغوب'], 'A1': ['A1 · Al Busseira', 'A1 · البصيرة'], 'A2': ['A2 · next to the plant', 'A2 · بجوار المصنع'], 'A3': ['A3 · Dhaher Al Safwa', 'A3 · ظاهر الصفوة']}
 sites = []
 for s in S:
     sites.append(dict(id=s['id'], kind='existing' if s['id'] == 'Existing' else 'alt', xy=[s['lon'], s['lat']], en=names[s['id']][0], ar=names[s['id']][1], S=round(s['S_disk'], 3),
