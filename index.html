@@ -11,7 +11,7 @@
 <meta property="og:description" content="2,900 residents live inside the dust zone of the Ghob cement plant. The best site inside Dibba cuts that by 95%; a permanent site inland keeps every home dust-free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="assets/dbs.js?v=4"></script>
 <script>window.LANG=DB.lang()</script>
@@ -51,33 +51,44 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#f6a623,#ff4b3e);-webki
 .cta .p{background:var(--btn);color:#14110a}.cta .s{border:1px solid var(--line);background:var(--glass)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 .osm{position:absolute;inset-inline-end:56px;bottom:120px;z-index:3;font-size:11px;color:var(--ink3);margin:0}.osm a{color:var(--ink3)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:-100px auto 0;position:relative;z-index:4}
-.kpi{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:24px}
-.kpi b{display:block;font:700 46px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
-.kpi .bar{height:4px;border-radius:4px;margin:14px 0 12px}.kpi span{color:var(--ink2);font-size:14px}
+/* below the hero: quiet atlas style */
+:root{--acc:#c2410c;--ok:#3f7d4e;--mono:"IBM Plex Mono",ui-monospace,monospace;--rs:#ecebe7}
+html[data-theme=dark]{--acc:#ff6a4d;--ok:#7fb48a;--rs:#1a242c}
+.figs{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:8px}
+.figs div{padding:24px 24px 28px 0}
+.figs div+div{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+.figs b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.figs div:first-child b{font-size:72px;color:var(--acc)}
+.figs span{display:block;font-size:14px;color:var(--ink2);margin-top:12px;max-width:260px}
+.figs small{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--ink3);margin-top:8px}
+html[lang=ar] .figs small{font-family:var(--sans)}
+.kh{width:20px;height:14px;flex:none}
 section.s{padding-top:96px}
-h2{font:700 40px/1.1 var(--serif);margin:0 0 10px;letter-spacing:-.01em}html[lang=ar] h2{line-height:1.35}
-.sub{color:var(--ink2);max-width:640px;margin:0 0 36px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;min-height:250px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
-.c:hover{transform:translateY(-4px);border-color:var(--ink3)}
-.c .n{font:700 60px/1 var(--serif);color:var(--line);position:absolute;inset-inline-end:20px;top:14px}
-.c h3{font:700 22px var(--serif);margin:64px 0 8px}.c p{color:var(--ink2);margin:0;font-size:15px}.c .go{margin-top:auto;padding-top:16px;font-weight:600;color:var(--amber)}
-.cases{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-.row{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;margin:16px 0;font-size:15px}
-.row .t{height:14px;border-radius:7px;background:var(--hex0);overflow:hidden}.row .t i{display:block;height:100%;border-radius:7px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.row b{font-variant-numeric:tabular-nums;text-align:end}
-.row small{grid-column:2/4;color:var(--ink3);font-size:13px;margin-top:-10px}
-.cases figure{margin:0}.cases img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+h2{font:500 32px/1.2 var(--serif);margin:0;letter-spacing:-.01em}html[lang=ar] h2{line-height:1.45;letter-spacing:0}
+.sub{color:var(--ink2);margin:8px 0 0;max-width:600px}
+.toc{margin-top:32px;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:220px 1fr 120px;gap:24px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .15s ease}
+.toc a:hover{background:var(--rs)}
+.toc h3{font:500 20px var(--serif);margin:0}
+.toc p{margin:0;color:var(--ink2);font-size:15px}
+.toc em{font-style:normal;text-align:end;font:500 14px var(--sans);color:var(--ink)}
+.toc a:hover em{text-decoration:underline;text-underline-offset:4px}
+.cases{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:32px;align-items:start}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr 72px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .n{font-size:14px}.row .n small{display:block;color:var(--ink3);font-size:12px}
+.row .t{height:8px;background:var(--rs);border-radius:4px;overflow:hidden}.row .t i{display:block;height:100%;border-radius:4px;background:var(--ink3);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.row.cur .t i{background:var(--acc)}.row.zero .t i{background:var(--ok)}
+.row b{font:500 16px var(--mono);text-align:end;font-variant-numeric:tabular-nums}
+.cases figure{margin:0}.cases img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 .cases figcaption{font-size:13px;color:var(--ink3);margin-top:8px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.steps div{border-top:2px solid var(--line);padding-top:16px;font-size:15px;color:var(--ink2)}
-.steps b{display:block;font:700 19px var(--serif);color:var(--ink);margin-bottom:6px}
-.steps em{font-style:normal;color:var(--amber);font:600 13px var(--sans);display:block;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:32px}
+.steps div{border-top:1px solid var(--line);padding-top:16px;color:var(--ink2);font-size:15px}
+.steps b{display:block;font:500 17px var(--serif);color:var(--ink);margin-bottom:8px}
 sup{font-size:.65em;line-height:0}
 footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .sigrow{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
-@media (max-width:980px){.cards,.steps{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr}}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}.figs{grid-template-columns:1fr 1fr}.figs div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cases{grid-template-columns:1fr}.toc a{grid-template-columns:1fr;gap:4px}.toc em{text-align:start}}
 @media (max-width:820px){.wrap{padding:0 16px}header{position:relative;padding:18px 16px}header nav{gap:14px;font-size:14px}header nav a.h{display:none}
  .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.copy{position:relative;inset:auto;transform:none;width:auto;padding:20px 16px 0}
  #mini{position:relative;height:440px;order:3}.veil{display:none}.mtog{position:relative;inset:auto;margin:20px 16px 0;order:2;flex-wrap:wrap}.osm{position:relative;inset:auto;order:4;padding:0 16px}
@@ -94,10 +105,10 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font
 <div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div></div>
 <p class="osm" id="osm"></p></section>
 <div class="wrap">
-<section class="kpis" id="nums"></section>
-<section class="s"><h2 id="hExp"></h2><p class="sub" id="sExp"></p><div class="cards" id="cards"></div></section>
-<section class="s cases"><div><h2 id="hCase"></h2><p class="sub" id="sCase"></p><div id="bars"></div></div>
-<figure><a href="paper/" id="figA"><img src="paper/fig_permanent_P1.jpg" alt="" id="figI" loading="lazy"></a><figcaption id="figC"></figcaption></figure></section>
+<section class="figs" id="nums"></section>
+<section class="s"><h2 id="hExp"></h2><p class="sub" id="sExp"></p><div class="toc" id="cards"></div></section>
+<section class="s"><h2 id="hCase"></h2><p class="sub" id="sCase"></p><div class="cases"><div class="rows" id="bars"></div>
+<figure><a href="paper/" id="figA"><img src="paper/fig_permanent_P1.jpg" alt="" id="figI" loading="lazy"></a><figcaption id="figC"></figcaption></figure></div></section>
 <section class="s"><h2 id="hMeth"></h2><p class="sub" id="sMeth"></p><div class="steps" id="steps"></div></section>
 <footer><div id="cite"></div><div id="lic"></div><div id="sig" class="sigrow"></div></footer>
 </div>
@@ -113,13 +124,13 @@ q("#dek").innerHTML=T("The Ghob plant has operated since 1979 and Dibba has grow
 q("#by").textContent=T("Mohamed A. Alkamel et al. · GIS-MCDA, AHP and ERA5 wind analysis","محمد أ. الكامل وآخرون · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي (AHP)، وبيانات رياح ERA5");
 q("#bStory").innerHTML=T("Read the story","ابدأ العرض السردي")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
 q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
-q("#hExp").textContent=T("Explore the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
+q("#hExp").textContent=T("Inside the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
 q("#cards").innerHTML=[["story/","The story","العرض السردي","Fourteen steps from the plant and its winds to the suitability model, three decision cases and a permanent site.","أربع عشرة مرحلة تتدرج من توصيف المصنع ونظام الرياح، إلى نموذج الملاءمة المكانية، فسيناريوهات القرار الثلاثة، وصولًا إلى الموقع الدائم المقترح.","Read","اطّلع"],
  ["web/","The map","الخريطة","Switch layers, move the plant to any candidate and watch its dust zone and the residents inside it change.","عرض الطبقات الموضوعية، ومحاكاة نقل المصنع إلى أي موقع مرشح، ورصد التغير في نطاق انتشار الغبار وعدد السكان المتأثرين.","Open","افتح الخريطة"],
  ["data/","Data and code","البيانات والشيفرة المصدرية","GIS layers, AHP and risk workbook, wind rose, Earth Engine scripts and the ArcGIS Pro toolbox.","الطبقات الجغرافية، ومصنف عملية التحليل الهرمي ومصفوفة المخاطر، ووردة الرياح، وشيفرة Google Earth Engine، وصندوق أدوات ArcGIS Pro.","Download","تنزيل"],
  ["paper/","The paper","الورقة البحثية","Abstract, key maps, decision cases and how to cite the study.","الملخص، والخرائط الرئيسية، وسيناريوهات القرار، وصيغة الاستشهاد المرجعي.","Read","اطّلع"]]
- .map(([h,e,a,de,da,ge,ga],i)=>`<a class="c" href="${h+L}"><span class="n">0${i+1}</span><h3>${T(e,a)}</h3><p>${T(de,da)}</p><span class="go">${T(ge,ga)} <span class="arr">→</span></span></a>`).join("");
-q("#hCase").textContent=T("Who is still downwind?","السكان الواقعون في اتجاه هبوب الرياح");
+ .map(([h,e,a,de,da,ge,ga])=>`<a href="${h+L}"><h3>${T(e,a)}</h3><p>${T(de,da)}</p><em>${T(ge,ga)}</em></a>`).join("");
+q("#hCase").textContent=T("Who is still downwind","السكان الواقعون في اتجاه هبوب الرياح");
 q("#sCase").textContent=T("Residents inside the dust zone (3 km all round, 5 km downwind) for each decision case.","عدد السكان داخل نطاق انتشار الغبار (3 كم في جميع الاتجاهات، و5 كم في اتجاه الرياح السائدة) لكل سيناريو من سيناريوهات القرار.");
 q("#figA").href="paper/"+L;q("#figC").textContent=T("The permanent site P1 keeps its dust zone clear of homes even if villages grow by 1 km.","يظل نطاق انتشار الغبار في الموقع الدائم P1 خاليًا من المساكن حتى مع افتراض توسع التجمعات السكانية بمقدار 1 كم.");
 q("#hMeth").textContent=T("How it was done","المنهجية");q("#sMeth").textContent=T("Open data on a 30-m grid, a hierarchical AHP model and a simple, transparent dust rule.","بيانات مفتوحة المصدر على شبكة تحليل بدقة 30 م، ونموذج هرمي لعملية التحليل الهرمي، وقاعدة فرز شفافة لمدى وصول الغبار.");
@@ -127,7 +138,7 @@ q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2
  ["Exposure","التعرّض","A wind-weighted exposure index and a 400-m hexagon risk matrix show who lives downwind of the plant today.","مؤشر تعرّض مرجَّح بتكرار الرياح، ومصفوفة مخاطر مبنية على خلايا سداسية بقطر 400 م، يحددان السكان الواقعين حاليًا في اتجاه هبوب الرياح من المصنع."],
  ["Suitability","الملاءمة المكانية","Eighteen criteria in eight groups, weighted by hierarchical AHP (CR < 0.01), combined under an exclusion mask.","ثمانية عشر معيارًا ضمن ثماني مجموعات، تُرجَّح بعملية التحليل الهرمي (نسبة الاتساق CR < 0.01)، وتُدمج بالتراكب الموزون بعد تطبيق قناع الاستبعاد."],
  ["Dust reach","مدى وصول الغبار","A dust-reach test (3 km all round, 5 km downwind) counts residents for any site and defines three decision cases.","اختبار مدى وصول الغبار (3 كم في جميع الاتجاهات، و5 كم في اتجاه الرياح) يقدّر عدد السكان المتأثرين لأي موقع، ويُبنى عليه ثلاثة سيناريوهات للقرار."]]
- .map(([e,a,de,da],i)=>`<div><em>0${i+1}</em><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
+ .map(([e,a,de,da])=>`<div><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
 q("#cite").innerHTML=T("<b>Cite</b><br><span dir='ltr' style='display:block;text-align:left'><b>Mohamed A. Alkamel<sup>a,*</sup>, Hassan Salem Al Yamahi<sup>b</sup>, Awatf Al Dhanhani<sup>b</sup>, Amna Al Kaabi<sup>b</sup>, Mona Alyamahi<sup>b</sup>, Saeed Alyamahi<sup>b</sup>, Ahmed Ali<sup>b</sup>, Roaa Gamar<sup>c</sup>, Rami Abdullah<sup>b</sup>, Huda Al Suraidi<sup>b</sup>, Maryam Al Dhanhani<sup>b</sup></b>.<br>Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.</span>",
   "<b>الاستشهاد</b><br><span dir='ltr' style='display:block;text-align:left'><b>Mohamed A. Alkamel<sup>a,*</sup>, Hassan Salem Al Yamahi<sup>b</sup>, Awatf Al Dhanhani<sup>b</sup>, Amna Al Kaabi<sup>b</sup>, Mona Alyamahi<sup>b</sup>, Saeed Alyamahi<sup>b</sup>, Ahmed Ali<sup>b</sup>, Roaa Gamar<sup>c</sup>, Rami Abdullah<sup>b</sup>, Huda Al Suraidi<sup>b</sup>, Maryam Al Dhanhani<sup>b</sup></b>.<br>Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد للنشر، 2026.</span>");
 q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات: CC BY 4.0 · الشيفرة: MIT<br>بيانات السكان: WorldPop 2020. يمثل نطاق الغبار قاعدة فرز أولية، ولا يُعدّ نموذجًا لانتشار الملوثات.");
@@ -150,13 +161,14 @@ function paint(dur){q("#mtog").querySelectorAll("button").forEach(b=>b.classList
   DB.plant(fac,x,y,{size:15})}
 addEventListener("themechange",()=>D&&paint(300));
 DB.load("").then(d=>{D=d;const k=D.kpi;
-  q("#nums").innerHTML=[[DB.fint(k.p5),"#3aa0ff","residents within 5 km of the plant","نسمة ضمن نطاق 5 كم من المصنع"],
-   [DB.fint(k.rrE),"#ff4b3e","residents inside its dust zone today","نسمة داخل نطاق انتشار غباره حاليًا"],
-   ["−95%","#f6a623",`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} نسمة متأثرة`],
-   ["0","#38c172","at the permanent site P1, 35 km inland","نسمة متأثرة في الموقع الدائم P1 (على بُعد 35 كم)"]].map(([b,c,e,a])=>`<div class="kpi"><b><bdi dir="ltr">${b}</bdi></b><div class="bar" style="background:${c}"></div><span>${T(e,a)}</span></div>`).join("");
+  const KH=`<svg class="kh" viewBox="0 0 20 14"><path d="M7 2a5 5 0 1 0 0 10l12-2V4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+  q("#nums").innerHTML=[[DB.fint(k.rrE),T("residents inside the plant's dust zone today","نسمة داخل نطاق انتشار غبار المصنع حاليًا"),KH+T("3 km all round + 5 km downwind","3 كم في جميع الاتجاهات + 5 كم مع الرياح")],
+   [DB.fint(k.p5),T("residents within 5 km of the plant","نسمة ضمن نطاق 5 كم من المصنع"),"WorldPop 2020"],
+   [DB.fint(k.rrD1),T("at D1, the best site inside Dibba","في الموقع D1، أفضل موقع داخل دبا"),T("95% fewer than today","أقل بنسبة 95% من الوضع الراهن")],
+   ["0",T("at the permanent site P1","في الموقع الدائم P1"),T("35 km inland, Ras Al Khaimah","على بُعد 35 كم داخل رأس الخيمة")]].map(([b,t,m])=>`<div><b>${b}</b><span>${t}</span><small>${m}</small></div>`).join("");
   const B=[["Today · Ghob","الوضع الراهن · الغوب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","السيناريو 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% منهم متأثرون بالمصنع الحالي`],
    ["Case 2 · D1","السيناريو 2 · D1",k.rrD1,"#f6c500","−95%, best inside Dibba","انخفاض بنسبة 95%، الأفضل داخل دبا"],["Case 1 · R1","السيناريو 1 · R1",0,"#38c172","outside Dibba","خارج حدود دبا"],["Permanent · P1","الموقع الدائم · P1",0,"#38c172","robust to settlement growth","يظل صالحًا مع التوسع العمراني"]];
-  q("#bars").innerHTML=B.map(([e,a,v,c,ne,na])=>`<div class="row"><span>${T(e,a)}</span><div class="t"><i data-w="${Math.max(1.5,v/k.rrE*100)}" style="background:${c}"></i></div><b>${DB.fint(v)}</b>${ne?`<small>${T(ne,na)}</small>`:""}</div>`).join("");
+  q("#bars").innerHTML=B.map(([e,a,v,c,ne,na],i)=>`<div class="row ${i===0?"cur":v===0?"zero":""}"><span class="n">${T(e,a)}${ne?`<small>${T(ne,na)}</small>`:`<small>${T("existing plant","المصنع الحالي")}</small>`}</span><span class="t"><i data-w="${Math.max(1,v/k.rrE*100)}"></i></span><b>${DB.fint(v)}</b></div>`).join("");
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){q("#bars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}),{threshold:.3});io.observe(q("#bars"));
   DB.sig(q("#sig"));DB.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
   const wide=r.width>820,RTL=document.documentElement.dir==="rtl";const bx=wide?(RTL?[[60,130],[r.width*0.5,r.height-150]]:[[r.width*0.5,130],[r.width-60,r.height-150]]):[[10,10],[r.width-10,r.height-10]];
