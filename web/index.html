@@ -59,33 +59,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-
 <script>
 const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),Lq=AR?"?lang=ar":"";
 q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
-[["#home","Dibba cement plant relocation","نقل مصنع الإسمنت في دبا","../"],["#nStory","Story","القصة","../story/"],["#nData","Data","البيانات","../data/"],["#nPaper","Paper","الورقة","../paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+Lq});
-q("#ttl").textContent=T("Where should the plant go?","أين يُنقل المصنع؟");
-q("#lSite").textContent=T("Place the plant at","ضع المصنع في");q("#lLayer").textContent=T("Map layer","طبقة الخريطة");
+[["#home","Dibba cement plant relocation","إعادة توطين مصنع الإسمنت في دبا","../"],["#nStory","Story","العرض السردي","../story/"],["#nData","Data","البيانات","../data/"],["#nPaper","Paper","الورقة البحثية","../paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+Lq});
+q("#ttl").textContent=T("Where should the plant go?","تقييم مواقع إعادة التوطين");
+q("#lSite").textContent=T("Place the plant at","موقع المصنع");q("#lLayer").textContent=T("Map layer","طبقة الخريطة");
 q("#note").innerHTML=T("Dust zone = 3 km all round + 5 km downwind in ERA5 sectors with ≥ 10% of hours. No site inside Dibba reaches zero; the dust-free permanent site P1 lies 35 km inland, in Ras Al Khaimah (<a href='../story/#step-13'>story, step 13</a>).",
-  "نطاق الغبار = 3 كم من كل الاتجاهات + 5 كم مع الريح في القطاعات التي تهب فيها ≥ 10% من الساعات. لا يصل أي موقع داخل دبا إلى الصفر؛ والموقع الدائم الخالي من الغبار P1 على بُعد 35 كم في داخل رأس الخيمة (<a href='../story/?lang=ar#step-13'>القصة، الخطوة 13</a>).");
+  "نطاق الغبار = 3 كم في جميع الاتجاهات + 5 كم في قطاعات الرياح التي تبلغ نسبة هبوبها ≥ 10% من الساعات. لا يحقق أي موقع داخل دبا قيمة صفرية، ويقع الموقع الدائم P1 الخالي من تأثير الغبار على بُعد 35 كم في المناطق الداخلية لإمارة رأس الخيمة (<a href='../story/?lang=ar#step-13'>العرض السردي، المرحلة 13</a>).");
 DB.sig(q("#credit"));
 const SITES=["Existing","A1","A2","A3","D1","D2","D3","D4","D5"];
-const LAYERS=[["R","Dust reach","وصول الغبار"],["E","Exposure","التعرض"],["S","Suitability","الملاءمة"],["K","Risk","المخاطر"],["P","Population","السكان"]];
+const LAYERS=[["R","Dust reach","مدى وصول الغبار"],["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["K","Risk","المخاطر"],["P","Population","السكان"]];
 let D,site="Existing",layer="R",svg,proj,path,gMap,gHex,gZone,gFac,tg,W,H,zt=d3.zoomIdentity;
 const POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];const popc=d3.scaleThreshold().domain([1,25,100,400]).range(DB.theme()==="light"?POPL:POPD);
 addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);LEG.P[1]=popc.range().slice(1);if(gHex)paint()});
 const FILL={R:h=>h.f>.25?DB.rcol(h.rc):"#e4e7ea",E:h=>DB.ecol(h.ec),S:h=>DB.scol(h.sc),K:h=>DB.kcol(h.k),P:h=>popc(h.p)};
-const LEG={R:[T("Residents in dust zone of a plant here","السكان في نطاق غبار مصنع هنا"),DB.RAMP,["0","1–50","50–250","250–1,000","> 1,000"]],
- E:[T("Exposure class today","فئة التعرض اليوم"),DB.RAMP,[T("1 very low","1 منخفض جدًا"),"2","3","4",T("5 very high","5 مرتفع جدًا")]],
+const LEG={R:[T("Residents in dust zone of a plant here","عدد السكان داخل نطاق الغبار لمصنع في هذه الخلية"),DB.RAMP,["0","1–50","50–250","250–1,000","> 1,000"]],
+ E:[T("Exposure class today","فئة التعرّض في الوضع الراهن"),DB.RAMP,[T("1 very low","1 منخفض جدًا"),"2","3","4",T("5 very high","5 مرتفع جدًا")]],
  S:[T("Suitability class","فئة الملاءمة"),DB.SUIT.slice().reverse(),[T("5 very high","5 مرتفعة جدًا"),"4","3","2",T("1 very low","1 منخفضة جدًا")]],
- K:[T("Risk category (exposure × people)","فئة المخاطر (التعرض × السكان)"),[C.GD,C.YE,C.OR,C.RD],[T("Low","منخفضة"),T("Medium","متوسطة"),T("High","مرتفعة"),T("Very high","مرتفعة جدًا")]],
- P:[T("Residents per hexagon","السكان في الخلية"),popc.range().slice(1),["1–25","25–100","100–400","> 400"]]};
+ K:[T("Risk category (exposure × people)","فئة المخاطر (التعرّض × السكان)"),[C.GD,C.YE,C.OR,C.RD],[T("Low","منخفضة"),T("Medium","متوسطة"),T("High","مرتفعة"),T("Very high","مرتفعة جدًا")]],
+ P:[T("Residents per hexagon","عدد السكان في الخلية"),popc.range().slice(1),["1–25","25–100","100–400","> 400"]]};
 function seg(el,items,cur,cb){el.innerHTML=items.map(([v,e,a])=>`<button type="button" data-v="${v}" class="${v===cur?"on":""}">${T(e,a)}</button>`).join("");
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));cb(b.dataset.v)})}
 const tipEl=q("#tip");function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;tipEl.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tipEl.style.top=(e.clientY+14)+"px"}function untip(){tipEl.style.opacity=0}
 function update(){
   const s=D.byId[site],ex=D.byId.Existing;q("#big").textContent=DB.fint(s.rr);
   const red=1-s.rr/ex.rr;q("#big").style.borderColor=s.rr>=1000?C.RD:s.rr>=250?C.OR:s.rr>=50?C.YE:C.GD;
-  q("#sub").innerHTML=T(`residents inside the dust zone of a plant at <b>${s.en}</b>`,`ساكن داخل نطاق غبار مصنع في <b>${s.ar}</b>`)+(site!=="Existing"?` · <b>${red>=0?"−":"+"}${Math.abs(Math.round(red*100))}%</b> ${T("vs today","مقارنة باليوم")}`:"");
-  const f=[[T("Suitability S","الملاءمة S"),s.S??"–"],[T("Slope","الميل"),(s.slope??"–")+" %"],
-    [T("Distance from Ghob","البعد عن غب"),site==="Existing"?"–":(s.dist??d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
-    s.kind==="alt"?[T("Exposure index change","تغير مؤشر التعرض"),"−"+s.peir+"%"]:s.kind==="existing"?[T("Residents within 5 km","السكان ضمن 5 كم"),DB.fint(s.p5)]:[T("Worst point of footprint","أسوأ نقطة في المساحة"),DB.fint(s.rw)+" "+T("res.","ساكن")]];
+  q("#sub").innerHTML=T(`residents inside the dust zone of a plant at <b>${s.en}</b>`,`نسمة داخل نطاق الغبار لمصنع في <b>${s.ar}</b>`)+(site!=="Existing"?` · <b>${red>=0?"−":"+"}${Math.abs(Math.round(red*100))}%</b> ${T("vs today","مقارنة بالوضع الراهن")}`:"");
+  const f=[[T("Suitability S","درجة الملاءمة S"),s.S??"–"],[T("Slope","الانحدار"),(s.slope??"–")+" %"],
+    [T("Distance from Ghob","المسافة من غب"),site==="Existing"?"–":(s.dist??d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
+    s.kind==="alt"?[T("Exposure index change","التغير في مؤشر التعرّض"),"−"+s.peir+"%"]:s.kind==="existing"?[T("Residents within 5 km","السكان ضمن 5 كم"),DB.fint(s.p5)]:[T("Worst point of footprint","أعلى قيمة داخل الموقع"),DB.fint(s.rw)+" "+T("res.","نسمة")]];
   q("#facts").innerHTML=f.map(([a,b])=>`<div><b dir="ltr" style="unicode-bidi:isolate">${b}</b>${a}</div>`).join("");
   gZone.selectAll("*").remove();
   if(site!=="Existing")gZone.append("path").datum(D.zones.Existing).attr("d",path).attr("fill","none").attr("stroke",C.RD).attr("stroke-width",1.5).attr("stroke-dasharray","5 4").attr("vector-effect","non-scaling-stroke");
@@ -100,13 +100,13 @@ function drawFac(){gFac.selectAll("*").remove();const k=zt.k;
     const sym=id==="Existing"?DB.plant(G,0,0,{size:15}):DB.star(G,0,0,{rec:1,area:id===site?420:240,col:id===site?C.navy:C.rec});
     G.append("text").attr("x",12).attr("y",-10).style("font","700 13px var(--sans)").attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).text(id==="Existing"?"Ghob":id);
     G.on("click",()=>{site=id;q("#sites").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));update()})
-     .on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${T("Residents in dust zone","السكان في نطاق الغبار")}: ${DB.fint(s.rr)}`)).on("pointerleave",untip)})}
+     .on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${T("Residents in dust zone","عدد السكان داخل نطاق الغبار")}: ${DB.fint(s.rr)}`)).on("pointerleave",untip)})}
 DB.load("../").then(d=>{D=d;svg=d3.select("#map");const r=svg.node().getBoundingClientRect();W=r.width;H=r.height;
   const mob=W<=820,bx=mob?[[10,10],[W-10,H-10]]:(AR?[[60,70],[W-440,H-60]]:[[440,70],[W-270,H-60]]);
   proj=d3.geoMercator().fitExtent(bx,{type:"Feature",geometry:D.loc});path=d3.geoPath(proj);
   const base=svg.append("g");gMap=svg.append("g");tg=DB.basemap(gMap,proj,path,D.loc,W,H,"g2");base.remove();
   gHex=gMap.append("g");gHex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.4).attr("vector-effect","non-scaling-stroke").attr("fill-opacity",.9)
-    .on("pointermove",(e,h)=>tip(e,`<b>${h.z}</b>${DB.fint(h.p)} ${T("residents","ساكن")}<br>${T("Exposure class","فئة التعرض")}: ${h.ec||"–"} · ${T("suitability","الملاءمة")}: ${h.sc||T("excluded","مستبعدة")}<br>${T("Residents reached by a plant here","السكان الذين يصلهم غبار مصنع هنا")}: ${h.f>.25?DB.fint(h.rr):T("not buildable","غير قابلة للبناء")}`)).on("pointerleave",untip);
+    .on("pointermove",(e,h)=>tip(e,`<b>${h.z}</b>${DB.fint(h.p)} ${T("residents","نسمة")}<br>${T("Exposure class","فئة التعرض")}: ${h.ec||"–"} · ${T("suitability","الملاءمة المكانية")}: ${h.sc||T("excluded","مستبعدة")}<br>${T("Residents reached by a plant here","عدد السكان المتأثرين لو أُقيم المصنع هنا")}: ${h.f>.25?DB.fint(h.rr):T("not buildable","غير قابلة للبناء")}`)).on("pointerleave",untip);
   gZone=gMap.append("g");gFac=gMap.append("g");
   svg.call(d3.zoom().scaleExtent([1,12]).on("zoom",e=>{zt=e.transform;gMap.attr("transform",zt);DB.tiles(tg,proj,W,H,zt);tg.attr("transform",null);drawFac()}));
   seg(q("#sites"),SITES.map(id=>[id,id==="Existing"?"Ghob":id,id==="Existing"?"غب":id]),site,v=>{site=v;update()});

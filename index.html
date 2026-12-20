@@ -102,34 +102,34 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font
 <script>
 const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
 q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
-q("#brand").textContent=T("Dibba · Cement relocation","دبا · نقل مصنع الإسمنت");
-[["#nStory","Story","القصة","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
-q("#kick").textContent=T("Dibba Al Fujairah · UAE · since 1979","دبا الفجيرة · الإمارات · منذ 1979");
-q("#h1").innerHTML=T("Moving a cement plant <em>away from its dust</em>","نقل مصنع إسمنت <em>بعيدًا عن غباره</em>");
+q("#brand").textContent=T("Dibba · Cement relocation","دبا · إعادة توطين مصنع الإسمنت");
+[["#nStory","Story","العرض السردي","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة البحثية","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
+q("#kick").textContent=T("Dibba Al Fujairah · UAE · since 1979","دبا الفجيرة · الإمارات العربية المتحدة · منذ عام 1979");
+q("#h1").innerHTML=T("Moving a cement plant <em>away from its dust</em>","إعادة توطين مصنع إسمنت <em>بعيدًا عن نطاق غباره</em>");
 q("#dek").innerHTML=T("The Ghob plant has operated since 1979 and Dibba has grown towards it: <b>2,900</b> residents now live inside its dust zone. Eighteen criteria, ten years of winds and a dust-reach test show where it could go, and which move actually keeps dust away from homes.",
-  "يعمل مصنع غب منذ 1979، وامتدت دبا نحوه حتى صار <b>2,900</b> ساكن داخل نطاق غباره. ثمانية عشر معيارًا ورياح عشر سنوات واختبار لوصول الغبار تبيّن أين يمكن نقله، وأي نقل يُبعد الغبار فعلًا عن المساكن.");
-q("#by").textContent=T("Mohamed A. Alkamel et al. · GIS-MCDA, AHP and ERA5 wind analysis","محمد أ. الكامل وآخرون · تحليل متعدد المعايير وAHP ورياح ERA5");
-q("#bStory").innerHTML=T("Read the story","اقرأ القصة")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
-q("#bMap").textContent=T("Explore the map","استكشف الخريطة");q("#bMap").href="web/"+L;
-q("#hExp").textContent=T("Explore the study","استكشف الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","قصة موجّهة، وخريطة تفاعلية، وبيانات مفتوحة، والورقة العلمية. كل رقم مأخوذ من التحليل.");
-q("#cards").innerHTML=[["story/","The story","القصة","Fourteen steps from the plant and its winds to the suitability model, three decision cases and a permanent site.","أربع عشرة خطوة من المصنع ورياحه إلى نموذج الملاءمة وثلاث حالات قرار وموقع دائم.","Read","اقرأ"],
- ["web/","The map","الخريطة","Switch layers, move the plant to any candidate and watch its dust zone and the residents inside it change.","بدّل الطبقات، وانقل المصنع إلى أي موقع مرشح، وشاهد نطاق الغبار وعدد السكان داخله يتغير.","Open","افتح"],
- ["data/","Data and code","البيانات والشيفرة","GIS layers, AHP and risk workbook, wind rose, Earth Engine scripts and the ArcGIS Pro toolbox.","الطبقات الجغرافية، ومصنف AHP والمخاطر، ووردة الرياح، وشيفرة Earth Engine، وصندوق أدوات ArcGIS Pro.","Download","حمّل"],
- ["paper/","The paper","الورقة","Abstract, key maps, decision cases and how to cite the study.","الملخص، والخرائط الرئيسية، وحالات القرار، وطريقة الاستشهاد.","Read","اقرأ"]]
+  "يعمل مصنع إسمنت غب منذ عام 1979، وقد أدى الامتداد العمراني لمدينة دبا نحوه إلى وقوع <b>2,900</b> نسمة داخل نطاق انتشار غباره. تعتمد الدراسة تحليلًا مكانيًا متعدد المعايير يضم ثمانية عشر معيارًا، وبيانات رياح ساعية لعشر سنوات، واختبارًا لمدى وصول الغبار، لتحديد المواقع الملائمة لإعادة توطين المصنع، وتقييم مدى قدرة كل بديل على إبعاد الغبار عن المناطق السكنية.");
+q("#by").textContent=T("Mohamed A. Alkamel et al. · GIS-MCDA, AHP and ERA5 wind analysis","محمد أ. الكامل وآخرون · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي (AHP)، وبيانات رياح ERA5");
+q("#bStory").innerHTML=T("Read the story","ابدأ العرض السردي")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
+q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
+q("#hExp").textContent=T("Explore the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
+q("#cards").innerHTML=[["story/","The story","العرض السردي","Fourteen steps from the plant and its winds to the suitability model, three decision cases and a permanent site.","أربع عشرة مرحلة تتدرج من توصيف المصنع ونظام الرياح، إلى نموذج الملاءمة المكانية، فسيناريوهات القرار الثلاثة، وصولًا إلى الموقع الدائم المقترح.","Read","اطّلع"],
+ ["web/","The map","الخريطة","Switch layers, move the plant to any candidate and watch its dust zone and the residents inside it change.","عرض الطبقات الموضوعية، ومحاكاة نقل المصنع إلى أي موقع مرشح، ورصد التغير في نطاق انتشار الغبار وعدد السكان المتأثرين.","Open","افتح الخريطة"],
+ ["data/","Data and code","البيانات والشيفرة المصدرية","GIS layers, AHP and risk workbook, wind rose, Earth Engine scripts and the ArcGIS Pro toolbox.","الطبقات الجغرافية، ومصنف عملية التحليل الهرمي ومصفوفة المخاطر، ووردة الرياح، وشيفرة Google Earth Engine، وصندوق أدوات ArcGIS Pro.","Download","تنزيل"],
+ ["paper/","The paper","الورقة البحثية","Abstract, key maps, decision cases and how to cite the study.","الملخص، والخرائط الرئيسية، وسيناريوهات القرار، وصيغة الاستشهاد المرجعي.","Read","اطّلع"]]
  .map(([h,e,a,de,da,ge,ga],i)=>`<a class="c" href="${h+L}"><span class="n">0${i+1}</span><h3>${T(e,a)}</h3><p>${T(de,da)}</p><span class="go">${T(ge,ga)} <span class="arr">→</span></span></a>`).join("");
-q("#hCase").textContent=T("Who is still downwind?","من يبقى في اتجاه الريح؟");
-q("#sCase").textContent=T("Residents inside the dust zone (3 km all round, 5 km downwind) for each decision case.","عدد السكان داخل نطاق الغبار (3 كم في كل الاتجاهات و5 كم مع الريح) لكل حالة قرار.");
-q("#figA").href="paper/"+L;q("#figC").textContent=T("The permanent site P1 keeps its dust zone clear of homes even if villages grow by 1 km.","الموقع الدائم P1 يُبقي نطاق غباره خاليًا من المساكن حتى لو توسعت القرى 1 كم.");
-q("#hMeth").textContent=T("How it was done","كيف أُنجز");q("#sMeth").textContent=T("Open data on a 30-m grid, a hierarchical AHP model and a simple, transparent dust rule.","بيانات مفتوحة على شبكة 30 م، ونموذج AHP هرمي، وقاعدة غبار بسيطة وشفافة.");
-q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2, ESA WorldCover, WorldPop, ERA5 winds 2015–2024 and Overture Maps, on a 30-m grid.","Copernicus GLO-30 وSentinel-2 وESA WorldCover وWorldPop ورياح ERA5 للفترة 2015–2024 وOverture Maps على شبكة 30 م."],
- ["Exposure","التعرض","A wind-weighted exposure index and a 400-m hexagon risk matrix show who lives downwind of the plant today.","مؤشر تعرض مرجّح بالرياح ومصفوفة مخاطر بخلايا سداسية 400 م يبيّنان من يسكن في اتجاه الريح اليوم."],
- ["Suitability","الملاءمة","Eighteen criteria in eight groups, weighted by hierarchical AHP (CR < 0.01), combined under an exclusion mask.","ثمانية عشر معيارًا في ثماني مجموعات، موزونة بتحليل AHP الهرمي (CR < 0.01)، ومدمجة تحت قناع استبعاد."],
- ["Dust reach","وصول الغبار","A dust-reach test (3 km all round, 5 km downwind) counts residents for any site and defines three decision cases.","اختبار وصول الغبار (3 كم في كل الاتجاهات و5 كم مع الريح) يعدّ السكان لأي موقع ويحدد ثلاث حالات قرار."]]
+q("#hCase").textContent=T("Who is still downwind?","السكان الواقعون في اتجاه هبوب الرياح");
+q("#sCase").textContent=T("Residents inside the dust zone (3 km all round, 5 km downwind) for each decision case.","عدد السكان داخل نطاق انتشار الغبار (3 كم في جميع الاتجاهات، و5 كم في اتجاه الرياح السائدة) لكل سيناريو من سيناريوهات القرار.");
+q("#figA").href="paper/"+L;q("#figC").textContent=T("The permanent site P1 keeps its dust zone clear of homes even if villages grow by 1 km.","يظل نطاق انتشار الغبار في الموقع الدائم P1 خاليًا من المساكن حتى مع افتراض توسع التجمعات السكانية بمقدار 1 كم.");
+q("#hMeth").textContent=T("How it was done","المنهجية");q("#sMeth").textContent=T("Open data on a 30-m grid, a hierarchical AHP model and a simple, transparent dust rule.","بيانات مفتوحة المصدر على شبكة تحليل بدقة 30 م، ونموذج هرمي لعملية التحليل الهرمي، وقاعدة فرز شفافة لمدى وصول الغبار.");
+q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2, ESA WorldCover, WorldPop, ERA5 winds 2015–2024 and Overture Maps, on a 30-m grid.","نموذج الارتفاع الرقمي Copernicus GLO-30، ومرئيات Sentinel-2، وغطاء الأرض ESA WorldCover، وبيانات السكان WorldPop، ورياح ERA5 للفترة 2015–2024، وبيانات Overture Maps، موحَّدة على شبكة بدقة 30 م."],
+ ["Exposure","التعرّض","A wind-weighted exposure index and a 400-m hexagon risk matrix show who lives downwind of the plant today.","مؤشر تعرّض مرجَّح بتكرار الرياح، ومصفوفة مخاطر مبنية على خلايا سداسية بقطر 400 م، يحددان السكان الواقعين حاليًا في اتجاه هبوب الرياح من المصنع."],
+ ["Suitability","الملاءمة المكانية","Eighteen criteria in eight groups, weighted by hierarchical AHP (CR < 0.01), combined under an exclusion mask.","ثمانية عشر معيارًا ضمن ثماني مجموعات، تُرجَّح بعملية التحليل الهرمي (نسبة الاتساق CR < 0.01)، وتُدمج بالتراكب الموزون بعد تطبيق قناع الاستبعاد."],
+ ["Dust reach","مدى وصول الغبار","A dust-reach test (3 km all round, 5 km downwind) counts residents for any site and defines three decision cases.","اختبار مدى وصول الغبار (3 كم في جميع الاتجاهات، و5 كم في اتجاه الرياح) يقدّر عدد السكان المتأثرين لأي موقع، ويُبنى عليه ثلاثة سيناريوهات للقرار."]]
  .map(([e,a,de,da],i)=>`<div><em>0${i+1}</em><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
 q("#cite").innerHTML=T("<b>Cite</b><br>Alkamel MA, et al. Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.",
-  "<b>الاستشهاد</b><br>Alkamel MA, et al. Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد، 2026.");
-q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات CC BY 4.0 · الشيفرة MIT<br>السكان: WorldPop 2020. نطاقات الغبار قاعدة فرز وليست نموذج انتشار.");
-const MODES=[["E","Exposure","التعرض"],["S","Suitability","الملاءمة"],["R","Dust reach","وصول الغبار"]];let mode="E",D,proj,hexes,fac,auto=null;
+  "<b>الاستشهاد</b><br>Alkamel MA, et al. Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد للنشر، 2026.");
+q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات: CC BY 4.0 · الشيفرة: MIT<br>بيانات السكان: WorldPop 2020. يمثل نطاق الغبار قاعدة فرز أولية، ولا يُعدّ نموذجًا لانتشار الملوثات.");
+const MODES=[["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["R","Dust reach","مدى وصول الغبار"]];let mode="E",D,proj,hexes,fac,auto=null;
 q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
 q("#mtog").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;auto&&clearInterval(auto);auto=null;paint()});
 const H0=()=>getComputedStyle(document.documentElement).getPropertyValue("--hex0").trim();
@@ -143,12 +143,12 @@ function paint(dur){q("#mtog").querySelectorAll("button").forEach(b=>b.classList
   DB.plant(fac,x,y,{size:15})}
 addEventListener("themechange",()=>D&&paint(300));
 DB.load("").then(d=>{D=d;const k=D.kpi;
-  q("#nums").innerHTML=[[DB.fint(k.p5),"#3aa0ff","residents within 5 km of the plant","ساكن على بُعد 5 كم من المصنع"],
-   [DB.fint(k.rrE),"#ff4b3e","residents inside its dust zone today","ساكن داخل نطاق غباره اليوم"],
-   ["−95%","#f6a623",`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} ساكنًا`],
-   ["0","#38c172","at the permanent site P1, 35 km inland","في الموقع الدائم P1 على بُعد 35 كم"]].map(([b,c,e,a])=>`<div class="kpi"><b>${b}</b><div class="bar" style="background:${c}"></div><span>${T(e,a)}</span></div>`).join("");
-  const B=[["Today · Ghob","اليوم · غب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","الحالة 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% هم السكان أنفسهم`],
-   ["Case 2 · D1","الحالة 2 · D1",k.rrD1,"#f6c500","−95%, best inside Dibba","−95%، الأفضل داخل دبا"],["Case 1 · R1","الحالة 1 · R1",0,"#38c172","outside Dibba","خارج دبا"],["Permanent · P1","الدائم · P1",0,"#38c172","robust to settlement growth","ثابت مع توسع المساكن"]];
+  q("#nums").innerHTML=[[DB.fint(k.p5),"#3aa0ff","residents within 5 km of the plant","نسمة ضمن نطاق 5 كم من المصنع"],
+   [DB.fint(k.rrE),"#ff4b3e","residents inside its dust zone today","نسمة داخل نطاق انتشار غباره حاليًا"],
+   ["−95%","#f6a623",`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} نسمة متأثرة`],
+   ["0","#38c172","at the permanent site P1, 35 km inland","نسمة متأثرة في الموقع الدائم P1 (على بُعد 35 كم)"]].map(([b,c,e,a])=>`<div class="kpi"><b><bdi dir="ltr">${b}</bdi></b><div class="bar" style="background:${c}"></div><span>${T(e,a)}</span></div>`).join("");
+  const B=[["Today · Ghob","الوضع الراهن · غب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","السيناريو 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% منهم متأثرون بالمصنع الحالي`],
+   ["Case 2 · D1","السيناريو 2 · D1",k.rrD1,"#f6c500","−95%, best inside Dibba","انخفاض بنسبة 95%، الأفضل داخل دبا"],["Case 1 · R1","السيناريو 1 · R1",0,"#38c172","outside Dibba","خارج حدود دبا"],["Permanent · P1","الموقع الدائم · P1",0,"#38c172","robust to settlement growth","يظل صالحًا مع التوسع العمراني"]];
   q("#bars").innerHTML=B.map(([e,a,v,c,ne,na])=>`<div class="row"><span>${T(e,a)}</span><div class="t"><i data-w="${Math.max(1.5,v/k.rrE*100)}" style="background:${c}"></i></div><b>${DB.fint(v)}</b>${ne?`<small>${T(ne,na)}</small>`:""}</div>`).join("");
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){q("#bars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}),{threshold:.3});io.observe(q("#bars"));
   DB.sig(q("#sig"));DB.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
