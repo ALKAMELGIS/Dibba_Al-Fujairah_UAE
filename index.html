@@ -5,144 +5,161 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Moving a Cement Plant Away From Its Dust · Dibba Al Fujairah</title>
 <meta name="description" content="GIS multi-criteria siting, wind-weighted dust exposure and dust-reach analysis for relocating the Ghob cement plant in Dibba Al Fujairah, UAE: a story, an interactive map, the data and the code.">
-<meta name="theme-color" content="#eceff1">
+<meta name="theme-color" content="#0b1116">
 <meta name="author" content="Mohamed A. Alkamel et al.">
 <meta property="og:title" content="Moving a cement plant away from its dust">
 <meta property="og:description" content="2,900 residents live inside the dust zone of the Ghob cement plant. The best site inside Dibba cuts that by 95%; a permanent site inland keeps every home dust-free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="assets/dbs.js?v=1"></script>
+<script src="assets/dbs.js?v=2"></script>
 <script>window.LANG=DB.lang()</script>
 <style>
-:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;--t5:#2e9d3a;
-  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
-html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+:root{--bg:#f4f6f8;--bgr:244,246,248;--card:#fff;--glass:rgba(255,255,255,.78);--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#dde3e8;--amber:#e08e0b;--btn:#f6a623;--hex0:#e6eaee;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+html[data-theme=dark]{--bg:#0b1116;--bgr:11,17,22;--card:#121b22;--glass:rgba(18,27,34,.82);--ink:#eef2f4;--ink2:#a6b5bf;--ink3:#6f808b;--line:#22313b;--amber:#f6a623;--hex0:#141d24}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Fraunces",serif;--sans:"IBM Plex Sans Arabic","Inter",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-header .brand{font:700 16px var(--sans);text-decoration:none}
-header nav{display:flex;gap:22px;font:600 15px var(--sans)}
-header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
-header nav button{border:0;background:none;font:600 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 0 36px}
-.kick{font:600 14px var(--sans);color:var(--ink2);display:flex;gap:8px;align-items:center;margin:0 0 12px}.kick i{width:10px;height:10px;background:var(--rec);display:inline-block}
-h1{font:700 clamp(34px,4.2vw,56px)/1.06 var(--serif);letter-spacing:-.018em;margin:0;text-wrap:balance}
-html[lang=ar] h1{letter-spacing:0;line-height:1.3}
-.dek{font-size:19px;color:#26323d;margin:18px 0 0;max-width:560px}
-.by{font-size:15px;color:var(--ink2);margin:16px 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btns a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--sans);padding:15px 20px;background:#fff;border:1px solid var(--line)}
-.btns a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
-html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
-.top{position:relative;overflow:hidden;min-height:min(820px,100vh);background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+.top{position:relative;height:100vh;min-height:720px;max-height:1000px;overflow:hidden}
 #mini{position:absolute;inset:0;width:100%;height:100%;display:block;direction:ltr}
-.top .fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(236,239,241,.94) 0%,rgba(236,239,241,.80) 34%,rgba(236,239,241,0) 54%),linear-gradient(0deg,var(--bg) 0%,rgba(236,239,241,0) 14%)}
-html[dir=rtl] .top .fade{background:linear-gradient(270deg,rgba(236,239,241,.94) 0%,rgba(236,239,241,.80) 34%,rgba(236,239,241,0) 54%),linear-gradient(0deg,var(--bg) 0%,rgba(236,239,241,0) 14%)}
-.top .wrap{position:relative;z-index:2;pointer-events:none}.top .wrap a,.top .wrap button{pointer-events:auto}
-.hero{min-height:calc(min(820px,100vh) - 90px)}
-.mapcol{align-self:end;display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:6px}
-.mtog{background:#fff}
-.osm{font-size:11px;color:var(--ink2);text-align:center;margin:0;background:rgba(255,255,255,.7);padding:1px 6px}.osm a{color:var(--ink3)}
-.mtog{display:flex;gap:0;border:1px solid var(--ink);width:max-content;margin:0 auto}
-.mtog button{border:0;background:none;padding:7px 14px;font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
-.mtog button.on{background:var(--ink);color:#fff}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 48px}
-.nums div{padding:22px 20px 22px 0}
-.nums div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
-.nums b{display:block;font:700 44px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;padding-bottom:8px;margin-bottom:8px;border-bottom:4px solid}
-.nums span{font-size:15px;color:var(--ink2)}
-h2{font:700 28px/1.15 var(--serif);margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
-.card{background:#fff;border:1px solid var(--line);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,33,43,.08)}
-.card h3{font:700 21px/1.2 var(--serif);margin:0}
-.card p{margin:0;font-size:15px;color:var(--ink2)}
-.card .go{margin-top:auto;font:600 15px var(--sans);color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px;counter-reset:s}
-.steps div{border-top:3px solid var(--ink);padding-top:12px;font-size:15px;color:var(--ink2)}
-.steps b{display:block;font:700 18px var(--serif);color:var(--ink);margin-bottom:4px}
-.steps b::before{counter-increment:s;content:counter(s) " · ";color:var(--ink3)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
+html[dir=rtl] .veil{background:linear-gradient(270deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
+header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 56px;z-index:4}
+header .brand{font:700 15px var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+html[lang=ar] header .brand{letter-spacing:0}
+header nav{display:flex;gap:26px;align-items:center;font:500 15px var(--sans)}
+header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
+header nav #langb{border:0;background:none;font:500 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
+.mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;gap:8px}
+.mtog button{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
+.mtog button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-54%);width:min(560px,44vw);z-index:3}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.eyebrow i{width:28px;height:2px;background:var(--amber)}
+h1{font:700 clamp(42px,5.2vw,76px)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 0}
+html[lang=ar] h1{letter-spacing:0;line-height:1.3}
+h1 em{font-style:normal;background:linear-gradient(90deg,#f6a623,#ff4b3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{color:var(--ink2);font-size:18px;margin:22px 0 0;max-width:480px}.dek b{color:var(--ink)}
+.by{font-size:14px;color:var(--ink3);margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cta a{padding:15px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+.cta .p{background:var(--btn);color:#14110a}.cta .s{border:1px solid var(--line);background:var(--glass)}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+.osm{position:absolute;inset-inline-end:56px;bottom:120px;z-index:3;font-size:11px;color:var(--ink3);margin:0}.osm a{color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:-100px auto 0;position:relative;z-index:4}
+.kpi{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:24px}
+.kpi b{display:block;font:700 46px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.kpi .bar{height:4px;border-radius:4px;margin:14px 0 12px}.kpi span{color:var(--ink2);font-size:14px}
+section.s{padding-top:96px}
+h2{font:700 40px/1.1 var(--serif);margin:0 0 10px;letter-spacing:-.01em}html[lang=ar] h2{line-height:1.35}
+.sub{color:var(--ink2);max-width:640px;margin:0 0 36px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;min-height:250px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.c:hover{transform:translateY(-4px);border-color:var(--ink3)}
+.c .n{font:700 60px/1 var(--serif);color:var(--line);position:absolute;inset-inline-end:20px;top:14px}
+.c h3{font:700 22px var(--serif);margin:64px 0 8px}.c p{color:var(--ink2);margin:0;font-size:15px}.c .go{margin-top:auto;padding-top:16px;font-weight:600;color:var(--amber)}
+.cases{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;margin:16px 0;font-size:15px}
+.row .t{height:14px;border-radius:7px;background:var(--hex0);overflow:hidden}.row .t i{display:block;height:100%;border-radius:7px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row small{grid-column:2/4;color:var(--ink3);font-size:13px;margin-top:-10px}
+.cases figure{margin:0}.cases img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.cases figcaption{font-size:13px;color:var(--ink3);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps div{border-top:2px solid var(--line);padding-top:16px;font-size:15px;color:var(--ink2)}
+.steps b{display:block;font:700 19px var(--serif);color:var(--ink);margin-bottom:6px}
+.steps em{font-style:normal;color:var(--amber);font:600 13px var(--sans);display:block;margin-bottom:6px}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
 .sigrow{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
-footer code{font-size:13px;background:#fff;padding:2px 5px}
-@media (max-width:900px){.top{min-height:0;display:flex;flex-direction:column}.top .wrap{order:1}#mini{order:2;position:relative;height:440px}.top .fade{display:none}.top .wrap{pointer-events:auto}.hero{min-height:0}.mapcol{padding-top:8px}.hero{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cards,.steps{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr}}
-@media (max-width:560px){.wrap{padding:0 16px}header nav{gap:12px;font-size:14px}header nav a.h{display:none}.cards,.steps{grid-template-columns:1fr}.nums b{font-size:34px}}
+@media (max-width:980px){.cards,.steps{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr}}
+@media (max-width:820px){.wrap{padding:0 16px}header{position:relative;padding:18px 16px}header nav{gap:14px;font-size:14px}header nav a.h{display:none}
+ .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.copy{position:relative;inset:auto;transform:none;width:auto;padding:20px 16px 0}
+ #mini{position:relative;height:440px;order:3}.veil{display:none}.mtog{position:relative;inset:auto;margin:20px 16px 0;order:2;flex-wrap:wrap}.osm{position:relative;inset:auto;order:4;padding:0 16px}
+ .kpis{margin-top:24px;grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:18px}.kpi b{font-size:34px}h2{font-size:30px}section.s{padding-top:64px}
+ .cards,.steps{grid-template-columns:1fr}.c{min-height:0}.c h3{margin-top:40px}.row{grid-template-columns:110px 1fr 54px}footer{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<section class="top" id="top"><svg id="mini" role="img" aria-label="Map of Dibba Al Fujairah"></svg><div class="fade"></div>
-<div class="wrap">
+<section class="top" id="top"><svg id="mini" role="img" aria-label="Map of Dibba Al Fujairah"></svg><div class="veil"></div>
 <header><a class="brand" href="./" id="brand"></a><nav><a class="h" href="story/" id="nStory"></a><a class="h" href="web/" id="nMap"></a><a class="h" href="data/" id="nData"></a><a class="h" href="paper/" id="nPaper"></a><button id="langb" type="button"></button></nav></header>
-<section class="hero">
-  <div>
-    <p class="kick"><i></i><span id="kick"></span></p>
-    <h1 id="h1"></h1>
-    <p class="dek" id="dek"></p>
-    <p class="by" id="by"></p>
-    <div class="btns"><a class="p" href="story/" id="bStory"></a><a href="web/" id="bMap"></a></div>
-  </div>
-  <div class="mapcol"><div class="mtog" id="mtog"></div><p class="osm" id="osm"></p></div>
-</section>
-</div></section>
+<div class="mtog" id="mtog"></div>
+<div class="copy"><p class="eyebrow"><i></i><span id="kick"></span></p>
+<h1 id="h1"></h1><p class="dek" id="dek"></p><p class="by" id="by"></p>
+<div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div></div>
+<p class="osm" id="osm"></p></section>
 <div class="wrap">
-<section class="nums" id="nums"></section>
-<h2 id="hExp"></h2>
-<section class="cards" id="cards"></section>
-<h2 id="hMeth"></h2>
-<section class="steps" id="steps"></section>
+<section class="kpis" id="nums"></section>
+<section class="s"><h2 id="hExp"></h2><p class="sub" id="sExp"></p><div class="cards" id="cards"></div></section>
+<section class="s cases"><div><h2 id="hCase"></h2><p class="sub" id="sCase"></p><div id="bars"></div></div>
+<figure><a href="paper/" id="figA"><img src="paper/fig_permanent_P1.jpg" alt="" id="figI" loading="lazy"></a><figcaption id="figC"></figcaption></figure></section>
+<section class="s"><h2 id="hMeth"></h2><p class="sub" id="sMeth"></p><div class="steps" id="steps"></div></section>
 <footer><div id="cite"></div><div id="lic"></div><div id="sig" class="sigrow"></div></footer>
 </div>
 <script>
 const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
 q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
-q("#brand").textContent=T("Dibba cement plant relocation","نقل مصنع الإسمنت في دبا");
+q("#brand").textContent=T("Dibba · Cement relocation","دبا · نقل مصنع الإسمنت");
 [["#nStory","Story","القصة","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
-q("#kick").textContent=T("Dibba Al Fujairah, United Arab Emirates · since 1979","دبا الفجيرة، الإمارات العربية المتحدة · منذ 1979");
-q("#h1").textContent=T("Moving a cement plant away from its dust","نقل مصنع إسمنت بعيدًا عن غباره");
-q("#dek").innerHTML=T("The Ghob cement plant has operated since 1979, and Dibba has grown towards it: <b>2,900</b> residents now live inside its dust zone. A GIS analysis of eighteen criteria and ten years of winds finds where it could go, and which move would actually keep dust away from homes.",
-  "يعمل مصنع إسمنت غب منذ 1979، وامتدت دبا نحوه حتى صار <b>2,900</b> ساكن داخل نطاق غباره. يحدد تحليل نظم معلومات جغرافية بثمانية عشر معيارًا ورياح عشر سنوات أين يمكن نقله، وأي نقل يُبعد الغبار فعلًا عن المساكن.");
+q("#kick").textContent=T("Dibba Al Fujairah · UAE · since 1979","دبا الفجيرة · الإمارات · منذ 1979");
+q("#h1").innerHTML=T("Moving a cement plant <em>away from its dust</em>","نقل مصنع إسمنت <em>بعيدًا عن غباره</em>");
+q("#dek").innerHTML=T("The Ghob plant has operated since 1979 and Dibba has grown towards it: <b>2,900</b> residents now live inside its dust zone. Eighteen criteria, ten years of winds and a dust-reach test show where it could go, and which move actually keeps dust away from homes.",
+  "يعمل مصنع غب منذ 1979، وامتدت دبا نحوه حتى صار <b>2,900</b> ساكن داخل نطاق غباره. ثمانية عشر معيارًا ورياح عشر سنوات واختبار لوصول الغبار تبيّن أين يمكن نقله، وأي نقل يُبعد الغبار فعلًا عن المساكن.");
 q("#by").textContent=T("Mohamed A. Alkamel et al. · GIS-MCDA, AHP and ERA5 wind analysis","محمد أ. الكامل وآخرون · تحليل متعدد المعايير وAHP ورياح ERA5");
 q("#bStory").innerHTML=T("Read the story","اقرأ القصة")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
 q("#bMap").textContent=T("Explore the map","استكشف الخريطة");q("#bMap").href="web/"+L;
-q("#hExp").textContent=T("Explore","استكشف");
+q("#hExp").textContent=T("Explore the study","استكشف الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","قصة موجّهة، وخريطة تفاعلية، وبيانات مفتوحة، والورقة العلمية. كل رقم مأخوذ من التحليل.");
 q("#cards").innerHTML=[["story/","The story","القصة","Fourteen steps from the plant and its winds to the suitability model, three decision cases and a permanent site.","أربع عشرة خطوة من المصنع ورياحه إلى نموذج الملاءمة وثلاث حالات قرار وموقع دائم.","Read","اقرأ"],
  ["web/","The map","الخريطة","Switch layers, move the plant to any candidate and watch its dust zone and the residents inside it change.","بدّل الطبقات، وانقل المصنع إلى أي موقع مرشح، وشاهد نطاق الغبار وعدد السكان داخله يتغير.","Open","افتح"],
  ["data/","Data and code","البيانات والشيفرة","GIS layers, AHP and risk workbook, wind rose, Earth Engine scripts and the ArcGIS Pro toolbox.","الطبقات الجغرافية، ومصنف AHP والمخاطر، ووردة الرياح، وشيفرة Earth Engine، وصندوق أدوات ArcGIS Pro.","Download","حمّل"],
  ["paper/","The paper","الورقة","Abstract, key maps, decision cases and how to cite the study.","الملخص، والخرائط الرئيسية، وحالات القرار، وطريقة الاستشهاد.","Read","اقرأ"]]
- .map(([h,e,a,de,da,ge,ga])=>`<a class="card" href="${h+L}"><h3>${T(e,a)}</h3><p>${T(de,da)}</p><span class="go">${T(ge,ga)} <span class="arr">→</span></span></a>`).join("");
-q("#hMeth").textContent=T("How it was done","كيف أُنجز");
+ .map(([h,e,a,de,da,ge,ga],i)=>`<a class="c" href="${h+L}"><span class="n">0${i+1}</span><h3>${T(e,a)}</h3><p>${T(de,da)}</p><span class="go">${T(ge,ga)} <span class="arr">→</span></span></a>`).join("");
+q("#hCase").textContent=T("Who is still downwind?","من يبقى في اتجاه الريح؟");
+q("#sCase").textContent=T("Residents inside the dust zone (3 km all round, 5 km downwind) for each decision case.","عدد السكان داخل نطاق الغبار (3 كم في كل الاتجاهات و5 كم مع الريح) لكل حالة قرار.");
+q("#figA").href="paper/"+L;q("#figC").textContent=T("The permanent site P1 keeps its dust zone clear of homes even if villages grow by 1 km.","الموقع الدائم P1 يُبقي نطاق غباره خاليًا من المساكن حتى لو توسعت القرى 1 كم.");
+q("#hMeth").textContent=T("How it was done","كيف أُنجز");q("#sMeth").textContent=T("Open data on a 30-m grid, a hierarchical AHP model and a simple, transparent dust rule.","بيانات مفتوحة على شبكة 30 م، ونموذج AHP هرمي، وقاعدة غبار بسيطة وشفافة.");
 q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2, ESA WorldCover, WorldPop, ERA5 winds 2015–2024 and Overture Maps, on a 30-m grid.","Copernicus GLO-30 وSentinel-2 وESA WorldCover وWorldPop ورياح ERA5 للفترة 2015–2024 وOverture Maps على شبكة 30 م."],
  ["Exposure","التعرض","A wind-weighted exposure index and a 400-m hexagon risk matrix show who lives downwind of the plant today.","مؤشر تعرض مرجّح بالرياح ومصفوفة مخاطر بخلايا سداسية 400 م يبيّنان من يسكن في اتجاه الريح اليوم."],
  ["Suitability","الملاءمة","Eighteen criteria in eight groups, weighted by hierarchical AHP (CR < 0.01), combined under an exclusion mask.","ثمانية عشر معيارًا في ثماني مجموعات، موزونة بتحليل AHP الهرمي (CR < 0.01)، ومدمجة تحت قناع استبعاد."],
  ["Dust reach","وصول الغبار","A dust-reach test (3 km all round, 5 km downwind) counts residents for any site and defines three decision cases.","اختبار وصول الغبار (3 كم في كل الاتجاهات و5 كم مع الريح) يعدّ السكان لأي موقع ويحدد ثلاث حالات قرار."]]
- .map(([e,a,de,da])=>`<div><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
+ .map(([e,a,de,da],i)=>`<div><em>0${i+1}</em><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
 q("#cite").innerHTML=T("<b>Cite</b><br>Alkamel MA, et al. Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.",
   "<b>الاستشهاد</b><br>Alkamel MA, et al. Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد، 2026.");
 q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات CC BY 4.0 · الشيفرة MIT<br>السكان: WorldPop 2020. نطاقات الغبار قاعدة فرز وليست نموذج انتشار.");
-const MODES=[["E","Exposure today","التعرض اليوم"],["S","Suitability","الملاءمة"],["R","Dust reach","وصول الغبار"]];let mode="E",D,proj,hexes,fac;
+const MODES=[["E","Exposure","التعرض"],["S","Suitability","الملاءمة"],["R","Dust reach","وصول الغبار"]];let mode="E",D,proj,hexes,fac,auto=null;
 q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
 q("#mtog").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;auto&&clearInterval(auto);auto=null;paint()});
-let auto=null;
-function paint(){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
-  hexes.transition().duration(600).attr("fill",h=>mode==="E"?DB.ecol(h.ec):mode==="S"?DB.scol(h.sc):(h.f>.3?DB.rcol(h.rc):"#e4e7ea"));
-  fac.selectAll("*").remove();const P=D.byId.Existing;let [x,y]=proj(P.xy);DB.plant(fac,x,y,{size:14});
+const H0=()=>getComputedStyle(document.documentElement).getPropertyValue("--hex0").trim();
+function paint(dur){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));const h0=H0();
+  hexes.transition().duration(dur??700).attr("fill",h=>mode==="E"?(h.ec?DB.ecol(h.ec):h0):mode==="S"?(h.sc?DB.scol(h.sc):h0):(h.f>.3?DB.rcol(h.rc):h0));
+  fac.selectAll("*").remove();const P=D.byId.Existing;let [x,y]=proj(P.xy);
   if(mode!=="E")["A1","A2","A3"].forEach(k=>{const [a,b]=proj(D.byId[k].xy);DB.star(fac,a,b,{rec:1,area:200})});
-  if(mode==="R"){const [a,b]=proj(D.byId.D1.xy);DB.star(fac,a,b,{rec:1,area:260,col:C.GD})}}
+  if(mode==="R"){const [a,b]=proj(D.byId.D1.xy);DB.star(fac,a,b,{rec:1,area:260,col:C.GD})}
+  const pl=fac.append("circle").attr("cx",x).attr("cy",y).attr("r",9).attr("fill","none").attr("stroke","#3aa0ff").attr("stroke-width",1.5);
+  (function pulse(){pl.attr("r",9).attr("opacity",1).transition().duration(1800).ease(d3.easeCubicOut).attr("r",38).attr("opacity",0).on("end",pulse)})();
+  DB.plant(fac,x,y,{size:15})}
+addEventListener("themechange",()=>D&&paint(300));
 DB.load("").then(d=>{D=d;const k=D.kpi;
-  q("#nums").innerHTML=[[DB.fint(k.p5),C.blue,"residents within 5 km of the plant","ساكن على بُعد 5 كم من المصنع"],
-   [DB.fint(k.rrE),C.RD,"residents inside its dust zone today","ساكن داخل نطاق غباره اليوم"],
-   ["−95%",C.OR,`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} ساكنًا`],
-   ["0",C.GD,"residents reached at the permanent site, 35 km inland","ساكن يصلهم الغبار في الموقع الدائم على بُعد 35 كم"]].map(([b,c,e,a])=>`<div><b style="border-color:${c}">${b}</b><span>${T(e,a)}</span></div>`).join("");
+  q("#nums").innerHTML=[[DB.fint(k.p5),"#3aa0ff","residents within 5 km of the plant","ساكن على بُعد 5 كم من المصنع"],
+   [DB.fint(k.rrE),"#ff4b3e","residents inside its dust zone today","ساكن داخل نطاق غباره اليوم"],
+   ["−95%","#f6a623",`best site inside Dibba: ${k.rrD1} residents reached`,`أفضل موقع داخل دبا: ${k.rrD1} ساكنًا`],
+   ["0","#38c172","at the permanent site P1, 35 km inland","في الموقع الدائم P1 على بُعد 35 كم"]].map(([b,c,e,a])=>`<div class="kpi"><b>${b}</b><div class="bar" style="background:${c}"></div><span>${T(e,a)}</span></div>`).join("");
+  const B=[["Today · Ghob","اليوم · غب",k.rrE,"#ff4b3e","",""],["Case 3 · A2","الحالة 3 · A2",k.rrA2,"#ff8a3d",`${k.shared}% the same residents`,`${k.shared}% هم السكان أنفسهم`],
+   ["Case 2 · D1","الحالة 2 · D1",k.rrD1,"#f6c500","−95%, best inside Dibba","−95%، الأفضل داخل دبا"],["Case 1 · R1","الحالة 1 · R1",0,"#38c172","outside Dibba","خارج دبا"],["Permanent · P1","الدائم · P1",0,"#38c172","robust to settlement growth","ثابت مع توسع المساكن"]];
+  q("#bars").innerHTML=B.map(([e,a,v,c,ne,na])=>`<div class="row"><span>${T(e,a)}</span><div class="t"><i data-w="${Math.max(1.5,v/k.rrE*100)}" style="background:${c}"></i></div><b>${DB.fint(v)}</b>${ne?`<small>${T(ne,na)}</small>`:""}</div>`).join("");
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){q("#bars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}),{threshold:.3});io.observe(q("#bars"));
   DB.sig(q("#sig"));DB.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
-  const wide=r.width>900,AR2=document.documentElement.dir==="rtl";const bx=wide?(AR2?[[40,90],[r.width*0.47,r.height-80]]:[[r.width*0.53,90],[r.width-40,r.height-80]]):[[10,10],[r.width-10,r.height-10]];
+  const wide=r.width>820,RTL=document.documentElement.dir==="rtl";const bx=wide?(RTL?[[60,130],[r.width*0.5,r.height-150]]:[[r.width*0.5,130],[r.width-60,r.height-150]]):[[10,10],[r.width-10,r.height-10]];
   proj=d3.geoMercator().fitExtent(bx,{type:"Feature",geometry:D.loc});const path=d3.geoPath(proj);
-  DB.basemap(svg.append("g"),proj,path,D.loc,r.width,r.height,"g1");
-  hexes=svg.append("g").selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.4).attr("fill","#ddd").attr("fill-opacity",.9);
-  fac=svg.append("g");paint();let i=1;auto=setInterval(()=>{mode=MODES[i++%3][0];paint()},3400);window.READY=1});
+  const tg=svg.append("g").attr("class","tiles").style("filter","grayscale(1)").style("opacity",.9);DB.tiles(tg,proj,r.width,r.height);
+  const f=svg.append("defs").append("filter").attr("id","gl").attr("x","-20%").attr("y","-20%").attr("width","140%").attr("height","140%");
+  f.append("feGaussianBlur").attr("stdDeviation",7).attr("result","b");const m=f.append("feMerge");m.append("feMergeNode").attr("in","b");m.append("feMergeNode").attr("in","SourceGraphic");
+  svg.append("path").datum(D.loc).attr("d",path).style("fill","var(--hex0)").style("stroke","var(--ink3)").attr("stroke-width",1.2);
+  hexes=svg.append("g").attr("filter","url(#gl)").selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).style("stroke","var(--bg)").attr("stroke-width",.5).attr("fill",H0());
+  fac=svg.append("g");paint();let i=1;auto=setInterval(()=>{mode=MODES[i++%3][0];paint()},4200);window.READY=1});
 </script>
 </body>
 </html>

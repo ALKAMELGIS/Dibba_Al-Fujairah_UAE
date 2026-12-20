@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="../assets/dbs.js?v=1"></script>
+<script src="../assets/dbs.js?v=2"></script>
 <script>window.LANG=DB.lang()</script>
 <style>
 :root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;
@@ -68,7 +68,8 @@ DB.sig(q("#credit"));
 const SITES=["Existing","A1","A2","A3","D1","D2","D3","D4","D5"];
 const LAYERS=[["R","Dust reach","وصول الغبار"],["E","Exposure","التعرض"],["S","Suitability","الملاءمة"],["K","Risk","المخاطر"],["P","Population","السكان"]];
 let D,site="Existing",layer="R",svg,proj,path,gMap,gHex,gZone,gFac,tg,W,H,zt=d3.zoomIdentity;
-const popc=d3.scaleThreshold().domain([1,25,100,400]).range(["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"]);
+const POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];const popc=d3.scaleThreshold().domain([1,25,100,400]).range(DB.theme()==="light"?POPL:POPD);
+addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);LEG.P[1]=popc.range().slice(1);if(gHex)paint()});
 const FILL={R:h=>h.f>.25?DB.rcol(h.rc):"#e4e7ea",E:h=>DB.ecol(h.ec),S:h=>DB.scol(h.sc),K:h=>DB.kcol(h.k),P:h=>popc(h.p)};
 const LEG={R:[T("Residents in dust zone of a plant here","السكان في نطاق غبار مصنع هنا"),DB.RAMP,["0","1–50","50–250","250–1,000","> 1,000"]],
  E:[T("Exposure class today","فئة التعرض اليوم"),DB.RAMP,[T("1 very low","1 منخفض جدًا"),"2","3","4",T("5 very high","5 مرتفع جدًا")]],

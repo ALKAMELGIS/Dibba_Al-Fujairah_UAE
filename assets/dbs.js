@@ -12,7 +12,19 @@ const kcol=k=>[ "#eef1f3",C.GD,C.YE,C.OR,C.RD][k]||"#eef1f3";
 async function load(base){const r=await fetch(base+"data/dibba.json");const D=await r.json();D.byId=Object.fromEntries(D.sites.map(s=>[s.id,s]));return D}
 function glow(svg,id){const f=svg.append("defs").append("filter").attr("id",id).attr("x","-30%").attr("y","-30%").attr("width","160%").attr("height","160%");
   f.append("feGaussianBlur").attr("stdDeviation",16);return `url(#${id})`}
-const TILE="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+const TILE_={light:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",dark:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"};
+const theme=()=>document.documentElement.dataset.theme==="light"?"light":"dark";
+(function(){let t=null;try{t=localStorage.getItem("db_theme")}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark";
+  const src=document.currentScript&&document.currentScript.src;if(src){const l=document.createElement("link");l.rel="stylesheet";l.href=src.replace(/dbs\.js.*$/,"theme.css?v=2");document.head.appendChild(l)}})();
+const ICON={dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z"/></svg>',
+  light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>'};
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("db_theme",t)}catch(e){}
+  document.querySelectorAll('image[href*="_Gray_Base"]').forEach(i=>i.setAttribute("href",i.getAttribute("href").replace(/World_(Light|Dark)_Gray_Base/,t==="light"?"World_Light_Gray_Base":"World_Dark_Gray_Base")));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==="light"?"#f4f6f8":"#0b1116";themeBtn();dispatchEvent(new Event("themechange"))}
+function themeBtn(){let b=document.getElementById("thm");if(!b){const ref=document.getElementById("langb");if(!ref)return;b=document.createElement("button");b.id="thm";b.type="button";b.className="thm";ref.parentNode.insertBefore(b,ref);b.onclick=()=>setTheme(theme()==="light"?"dark":"light")}
+  const ar=document.documentElement.lang==="ar",t=theme(),nxt=t==="light"?"dark":"light";b.innerHTML=ICON[nxt];
+  b.title=b.ariaLabel=ar?(nxt==="dark"?"الوضع الداكن":"الوضع الفاتح"):(nxt==="dark"?"Dark mode":"Light mode")}
+document.addEventListener("DOMContentLoaded",()=>{themeBtn();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme()==="light"?"#f4f6f8":"#0b1116"});
 function tiles(g,proj,w,h,t){
   t=t||d3.zoomIdentity;const S=proj.scale(),[tx,ty]=proj.translate();
   const W=2*Math.PI*S*t.k,z=Math.max(0,Math.min(16,Math.ceil(Math.log2(W/256)))),n=2**z,ts=W/n;
@@ -20,7 +32,7 @@ function tiles(g,proj,w,h,t){
   for(let i=Math.floor(-ox/ts);i<=Math.floor((w-ox)/ts);i++)for(let j=Math.floor(-oy/ts);j<=Math.floor((h-oy)/ts);j++){
     if(j<0||j>=n)continue;const x=((i%n)+n)%n;L.push({k:`${z}/${x}/${j}`,z,x,y:j,i})}
   const bs=ts/t.k,bx=tx-Math.PI*S,by=ty-Math.PI*S;
-  g.selectAll("image").data(L,d=>d.k).join(e=>e.append("image").attr("href",d=>TILE.replace("{z}",d.z).replace("{x}",d.x).replace("{y}",d.y))
+  g.selectAll("image").data(L,d=>d.k).join(e=>e.append("image").attr("href",d=>TILE_[theme()].replace("{z}",d.z).replace("{x}",d.x).replace("{y}",d.y))
       .attr("preserveAspectRatio","none").style("opacity",0).call(e=>e.transition().duration(300).style("opacity",1)))
     .attr("x",d=>bx+d.i*bs-.25/t.k).attr("y",d=>by+d.y*bs-.25/t.k).attr("width",bs+.5/t.k).attr("height",bs+.5/t.k);
 }
@@ -60,5 +72,5 @@ const fint=v=>Math.round(v).toLocaleString("en-US");
 function lang(){let q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("db_lang")}catch(e){}
   const L=(q||s)==="ar"?"ar":"en";try{localStorage.setItem("db_lang",L)}catch(e){}document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";return L}
 function switchLang(L){try{localStorage.setItem("db_lang",L==="ar"?"en":"ar")}catch(e){}const u=new URL(location.href);u.searchParams.set("lang",L==="ar"?"en":"ar");location.replace(u.toString())}
-window.DB={sig,tiles,basemap,credit,C,RAMP,SUIT,rcol,scol,ecol,kcol,load,plant,star,glow,fmt,fint,lang,switchLang};
+window.DB={theme,setTheme,themeBtn,sig,tiles,basemap,credit,C,RAMP,SUIT,rcol,scol,ecol,kcol,load,plant,star,glow,fmt,fint,lang,switchLang};
 })();

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="../assets/dbs.js?v=1"></script>
+<script src="../assets/dbs.js?v=2"></script>
 <script>window.LANG=DB.lang()</script>
 <style>
 /* VOICE a guided read: one finding per step, numbers from the paper
@@ -175,7 +175,8 @@ function layout(v){
   else{const tw=Math.min(390,W*.30)+64;box=AR?[[300+40,72],[W-tw-20,H-70]]:[[tw+20,72],[W-310,H-70]]}
   proj=d3.geoMercator().fitExtent(box,{type:"Feature",geometry:frame(v)});path=d3.geoPath(proj);
 }
-const popc=d3.scaleThreshold().domain([1,25,100,400]).range(["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"]);
+const POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];const popc=d3.scaleThreshold().domain([1,25,100,400]).range(DB.theme()==="light"?POPL:POPD);
+addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);if(cur>=0&&STEPS[cur].hex==="pop")L.hsel.attr("fill",h=>popc(h.p))});
 function draw(){
   svg.selectAll("*").remove();
   L.base=svg.append("g");DB.basemap(L.base,proj,path,D.loc,W,+svg.attr("height"),"glow");
