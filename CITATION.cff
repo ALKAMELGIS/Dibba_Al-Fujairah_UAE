@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Geospatial multi-criteria siting for relocating a cement plant: AHP weighting, exposure mapping and dust-reach analysis for Dibba Al Fujairah, UAE (data, code and interactive map)"
+authors:
+  - family-names: Alkamel
+    given-names: Mohamed A.
+    email: Alkamelgis@gmail.com
+    affiliation: Independent Researcher, Abu Dhabi, United Arab Emirates
+date-released: 2026-12-20
+license: MIT
+keywords: [cement plant relocation, GIS-MCDA, analytic hierarchy process, dust exposure, ERA5, site suitability, Dibba Al Fujairah, United Arab Emirates]

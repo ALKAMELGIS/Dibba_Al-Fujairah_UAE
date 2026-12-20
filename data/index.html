@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving a Cement Plant Away From Its Dust · Data and code</title>
+<meta name="description" content="GIS layers, AHP and risk workbook, wind rose, Earth Engine scripts and ArcGIS Pro toolbox for the Dibba cement plant relocation study.">
+<meta name="theme-color" content="#eceff1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<script src="../assets/dbs.js?v=1"></script><script>window.LANG=DB.lang()</script>
+</head>
+<body>
+<header><a class="brand" href="../" data-en="Dibba cement plant relocation" data-ar="نقل مصنع الإسمنت في دبا"></a>
+<nav><a href="../story/" data-en="Story" data-ar="القصة"></a><a href="../web/" data-en="Map" data-ar="الخريطة"></a><a class="on" href="../data/" data-en="Data" data-ar="البيانات"></a><a href="../paper/" data-en="Paper" data-ar="الورقة"></a><button id="langb" type="button"></button></nav></header>
+<main class="wrap">
+<p class="kick" data-en="Open data · CC BY 4.0" data-ar="بيانات مفتوحة · CC BY 4.0"></p>
+<h1 data-en="Data and code" data-ar="البيانات والشيفرة"></h1>
+<p data-en="Everything needed to check or re-run the analysis. All inputs are open data: Copernicus GLO-30, Sentinel-2 L2A, ESA WorldCover 2021, WorldPop 2020, ERA5 2015–2024 and Overture Maps (release 2026-12). Layers are in WGS 84; the analysis grid is UTM 40N." data-ar="كل ما يلزم لمراجعة التحليل أو إعادة تشغيله. جميع المدخلات بيانات مفتوحة: Copernicus GLO-30 وSentinel-2 L2A وESA WorldCover 2021 وWorldPop 2020 وERA5 2015–2024 وOverture Maps (إصدار 2026-12). الطبقات بنظام WGS 84، وشبكة التحليل UTM 40N."></p>
+<h2 data-en="Workbook" data-ar="المصنف"></h2>
+<table><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr>
+<tr><td><a href="AHP_Criteria_RiskMatrix_Dibba.xlsx">AHP_Criteria_RiskMatrix_Dibba.xlsx</a></td><td data-en="Criteria, AHP matrices and consistency, final weights, sensitivity, exclusion areas, hexagon risk matrix, risk register and decision cases (13 sheets, live formulas)." data-ar="المعايير، ومصفوفات AHP والاتساق، والأوزان النهائية، والحساسية، ومساحات الاستبعاد، ومصفوفة مخاطر الخلايا، وسجل المخاطر، وحالات القرار (13 ورقة بمعادلات حيّة)."></td></tr></table>
+<h2 data-en="Tables (CSV)" data-ar="الجداول (CSV)"></h2>
+<table id="csv"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+<h2 data-en="GIS layers (GeoJSON, WGS 84)" data-ar="الطبقات الجغرافية (GeoJSON، WGS 84)"></h2>
+<table id="geo"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+<h2 data-en="Code and tools" data-ar="الشيفرة والأدوات"></h2>
+<table id="code"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Purpose" data-ar="الغرض"></th></tr></table>
+<h3 data-en="Run it" data-ar="التشغيل"></h3>
+<pre>pip install numpy scipy pandas geopandas rasterio pysheds scikit-image matplotlib openpyxl
+python scripts/a2_layers.py        # 30-m criteria layers
+python scripts/a2_analysis.py      # exposure, AHP, exclusion, suitability, sites, sensitivity
+python scripts/a2_hex.py           # 400-m hexagons and risk matrix
+python scripts/regional.py         # regional dust-reach search (RA=3 RD=5 FMIN=0.10)
+python scripts/dibba_dustfree.py   # Case 2 inside Dibba
+python scripts/future.py           # permanent-site growth test
+python scripts/build_site_data.py  # data/dibba.json for this site</pre>
+<p class="note" data-en="Limits: ERA5 at 0.25° cannot resolve wadi channelling; WorldPop 2020 under-counts the 2025 population; the dust zone is a screening rule, not a dispersion model; the geological layer is a coarse global map. Municipal zone boundaries are not redistributed here." data-ar="حدود: لا تستطيع ERA5 بدقة 0.25° تمثيل توجيه الأودية للرياح؛ وWorldPop 2020 أقل من سكان 2025؛ ونطاق الغبار قاعدة فرز وليس نموذج انتشار؛ والطبقة الجيولوجية خريطة عالمية عامة. لا تُعاد هنا حدود المناطق البلدية."></p>
+<div id="sig" style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line)"></div>
+</main>
+<script>
+const AR=LANG==="ar";document.querySelectorAll("[data-en]").forEach(e=>e.textContent=AR?e.dataset.ar:e.dataset.en);
+document.querySelectorAll("nav a,header .brand").forEach(a=>{if(AR)a.href+=(a.href.includes("?")?"&":"?")+"lang=ar"});
+DB.sig(document.getElementById("sig"));const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>DB.switchLang(LANG);
+const T=(e,a)=>AR?a:e;
+const rows=(id,base,list)=>document.getElementById(id).insertAdjacentHTML("beforeend",list.map(([f,e,a])=>`<tr><td><a href="${base}${f}">${f}</a></td><td>${T(e,a)}</td></tr>`).join(""));
+rows("csv","csv/",[["sites_all.csv","Existing plant, A1–A3, D1–D5, R1–R5 and P1 with suitability, residents in dust zone, slope and distances","المصنع الحالي وA1–A3 وD1–D5 وR1–R5 وP1 مع الملاءمة والسكان في نطاق الغبار والميل والمسافات"],
+ ["sites_comparison.csv","Existing site vs A1–A3: residents ≤ 3/5/10 km, exposure index, terrain, access, vegetation buffer","الموقع الحالي مقابل A1–A3: السكان ضمن 3/5/10 كم، ومؤشر التعرض، والتضاريس، والوصول، والحاجز النباتي"],
+ ["ahp_weights.csv","18 criteria with group, initial and AHP weights","18 معيارًا مع المجموعة والوزن الأولي ووزن AHP"],["risk_register.csv","Risk register R1–R10, status quo and relocation","سجل المخاطر R1–R10، الوضع الحالي والنقل"],
+ ["era5_wind_rose.csv","16-sector wind rose, annual and seasonal, ERA5 2015–2024","وردة رياح بستة عشر قطاعًا، سنوية وموسمية، ERA5 2015–2024"]]);
+rows("geo","geojson/",[["Hex_Analysis_400m.geojson","1,384 hexagons: population, exposure, suitability, risk class","1,384 خلية: السكان والتعرض والملاءمة وفئة المخاطر"],
+ ["Sites_All.geojson","All candidate and reference sites","جميع المواقع المرشحة والمرجعية"],["Dust_Zones.geojson","Dust zones (3 km + 5 km downwind) of the existing plant, A1–A3, D1–D5 and P1","نطاقات الغبار (3 كم + 5 كم مع الريح) للمصنع الحالي وA1–A3 وD1–D5 وP1"],
+ ["Regional_Hex_1km.geojson","Regional 1-km hexagons: residents reached, feasible, permanent dust-free","سداسيات إقليمية 1 كم: السكان الذين يصلهم الغبار، والملاءمة، والخالية من الغبار دائمًا"],["Study_Area.geojson","Dissolved study-area outline","حد منطقة الدراسة"]]);
+rows("code","../",[["downloads/GEE_Code.zip","Google Earth Engine scripts 00–09 (data, NDVI/EVI, windbreaks, terrain, weighted overlay)","شيفرة Google Earth Engine 00–09 (البيانات، NDVI/EVI، مصدات الرياح، التضاريس، التراكب الموزون)"],
+ ["downloads/ArcGIS_Pro_Toolbox.zip","ArcGIS Pro toolbox CementRelocation.pyt (14 tools) and the model script","صندوق أدوات ArcGIS Pro ‏CementRelocation.pyt (14 أداة) وسكربت النموذج"],
+ ["scripts/a2_analysis.py","Exposure, AHP, exclusion, weighted overlay, site location, sensitivity","التعرض وAHP والاستبعاد والتراكب الموزون وتحديد المواقع والحساسية"],["scripts/regional.py","Regional dust-reach search and candidates R1–R5","البحث الإقليمي عن وصول الغبار والمرشحون R1–R5"],
+ ["scripts/future.py","Growth and strict tests for the permanent site","اختبارات النمو والصرامة للموقع الدائم"],["scripts/build_site_data.py","Builds data/dibba.json for the story and the map","يبني data/dibba.json للقصة والخريطة"]]);
+</script>
+</body>
+</html>

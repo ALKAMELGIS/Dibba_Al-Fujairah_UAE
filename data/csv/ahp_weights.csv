@@ -1,0 +1,19 @@
+code,criterion,group,initial_weight,ahp_weight
+C1,Distance to settlements,G1 Population & receptors,0.13,0.1416
+C2,Population within 5 km,G1 Population & receptors,0.09,0.0779
+C3,Distance to schools & hospitals,G1 Population & receptors,0.05,0.0429
+C4,Wind-weighted population exposure,G2 Wind,0.12,0.1172
+C5,Vegetation preservation (NDVI/EVI),G3 Vegetation,0.04,0.051
+C6,Vegetation dust-buffer potential,G3 Vegetation,0.05,0.051
+C7,Land use / land cover compatibility,G4 Land use / land cover,0.08,0.0802
+C8,Distance to wadis & flood zones,G5 Hydrology & flood,0.07,0.0679
+C9,Groundwater vulnerability,G5 Hydrology & flood,0.03,0.034
+C10,Limestone / quarry proximity,G6 Geology & raw materials,0.08,0.0782
+C11,Geological suitability,G6 Geology & raw materials,0.04,0.0391
+C12,Main-road access,G7 Infrastructure,0.06,0.0581
+C13,Power-grid access,G7 Infrastructure,0.03,0.0313
+C14,Rail access,G7 Infrastructure,0.01,0.0097
+C15,Water-supply access,G7 Infrastructure,0.02,0.0181
+C16,Slope,G8 Terrain,0.05,0.055
+C17,Elevation,G8 Terrain,0.02,0.0167
+C18,Terrain ruggedness (TRI),G8 Terrain,0.03,0.0303

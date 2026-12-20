@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moving a Cement Plant Away From Its Dust · Story</title>
+<meta name="description" content="How dust from the Ghob cement plant reaches Dibba Al Fujairah, where the plant could move, and which move keeps dust away from every home, in fourteen steps.">
+<meta name="theme-color" content="#eceff1">
+<meta name="author" content="Mohamed A. Alkamel et al.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="../assets/dbs.js?v=1"></script>
+<script>window.LANG=DB.lang()</script>
+<style>
+/* VOICE a guided read: one finding per step, numbers from the paper
+   PICTURE Dibba Al Fujairah: 400-m hexagons coloured on the risk-matrix ramp (green → red), the plant as a blue square, sites as vermilion stars */
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+.prog{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));inset-inline:32px 170px;display:flex;gap:4px;z-index:5}
+.prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
+.prog button i{display:block;height:4px;background:#c3ccd4;transition:background .3s}
+.prog button.done i{background:#7d8892}.prog button.on i{background:var(--ink)}
+.prog .gap{width:8px;flex:none}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:24px;z-index:6;display:flex;gap:18px;align-items:center}
+.top a,.top button{font:700 15px var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;padding:4px 2px;cursor:pointer}
+.top button{font-weight:600;color:var(--ink2)}
+#vis{position:fixed;inset:0;width:100%;height:100%;display:block;direction:ltr}
+.text{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));inset-inline-start:32px;width:min(390px,30vw);z-index:3}
+.kick{font:600 14px var(--sans);color:var(--ink2);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.kick i{width:10px;height:10px;display:inline-block}
+h1{font:700 clamp(28px,2.6vw,38px)/1.14 var(--serif);letter-spacing:-.012em;margin:0;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0;line-height:1.35}
+.body{margin:14px 0 0;font-size:17px;line-height:1.62;color:#26323d}
+.body b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.ends{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:13px 16px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ends a.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.key{position:fixed;z-index:3;inset-inline-end:56px;top:150px;width:250px}
+.key .row{display:flex;gap:12px;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:in .45s forwards}
+.key .sw{width:12px;flex:none;align-self:stretch;min-height:34px}
+.key .lab{font-size:15px;line-height:1.25;color:var(--ink2)}
+.key .lab b{display:block;font:700 21px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.key .note{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.4}
+@keyframes in{to{opacity:1;transform:none}}
+.nav{position:fixed;inset-inline-start:32px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
+.nav button{height:46px;border:0;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px}
+#prev{width:46px;justify-content:center;background:#fff;color:var(--ink)}#prev:disabled{opacity:.5;cursor:default}
+#next{background:var(--ink);color:#fff;padding:0 18px}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.credit{position:fixed;inset-inline-start:32px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;margin:0}
+.osm{position:fixed;inset-inline-end:24px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
+.load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 18px var(--serif);color:var(--ink2);transition:opacity .4s}
+.load.gone{opacity:0;pointer-events:none}
+svg text{font-family:var(--sans)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:14px;line-height:1.35;z-index:8;opacity:0;max-width:240px;box-shadow:0 4px 18px rgba(22,33,43,.12)}
+.tip b{display:block;font-size:15px}
+@media (max-width:820px){
+  body{overflow:auto}
+  .text{position:absolute;width:auto;inset-inline:16px}
+  h1{font-size:26px}.body{font-size:16px}
+  .key{position:absolute;inset-inline:16px;width:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .key .row{margin:0}.key .lab b{font-size:17px}.key .sw{min-height:28px}
+  .prog{inset-inline:16px 16px;top:12px}.top{top:24px;inset-inline-end:16px;gap:14px}.text{top:64px}
+  .nav{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.credit{position:absolute;inset-inline-start:16px;bottom:auto;top:calc(100% - 4px)}.osm{display:none}
+  #vis{position:absolute}
+}
+</style>
+</head>
+<body>
+<div class="load" id="load">Loading Dibba…</div>
+<svg id="vis" role="img" aria-label="Map of Dibba Al Fujairah"></svg>
+<nav class="prog" id="prog" aria-label="Steps"></nav>
+<div class="top"><button id="langb" type="button"></button><a href="../web/" id="tomap"></a></div>
+<section class="text" aria-live="polite"><p class="kick" id="kick"></p><h1 id="title"></h1><div class="body" id="body"></div><div class="ends" id="ends"></div></section>
+<aside class="key" id="key"></aside>
+<div class="nav"><button id="prev" type="button" aria-label="Back"><span class="arr">←</span></button><button id="next" type="button"><span id="nextl"></span><span class="arr">→</span></button></div>
+<p class="credit" id="credit"></p><p class="osm" id="osm"></p>
+<div class="tip" id="tip"></div>
+<script>
+const AR=LANG==="ar";const C=DB.C;const T=(en,ar)=>AR?ar:en;
+const CH=[{n:3,c:C.blue,en:"The plant",ar:"المصنع"},{n:2,c:C.RD,en:"Exposure today",ar:"التعرض اليوم"},{n:4,c:C.OR,en:"Where it could go",ar:"أين يمكن نقله"},
+  {n:3,c:C.YE,en:"Three decision cases",ar:"ثلاث حالات قرار"},{n:1,c:C.GD,en:"A permanent site",ar:"موقع دائم"},{n:1,c:C.ink,en:"Explore",ar:"استكشف"}];
+let D,K,W,H,proj,path,svg,L={},cur=-1,box,view=null;
+document.getElementById("langb").textContent=AR?"English":"عربي";document.getElementById("langb").onclick=()=>DB.switchLang(LANG);
+document.getElementById("tomap").innerHTML=T("Map","الخريطة")+' <span style="font-size:12px">✕</span>';
+DB.sig(document.getElementById("credit"));document.getElementById("load").textContent=T("Loading Dibba…","جارٍ تحميل دبا…");
+const RAMPK=(labs)=>labs.map((l,i)=>({c:DB.RAMP[i],b:l[0],l:T(l[1],l[2])}));
+const GRP={"G1 Population & receptors":["Population & receptors","السكان والمستقبلات"],"G2 Wind":["Wind","الرياح"],"G3 Vegetation":["Vegetation","الغطاء النباتي"],"G4 Land use / land cover":["Land use","استخدام الأراضي"],
+ "G5 Hydrology & flood":["Hydrology & flood","المياه والفيضانات"],"G6 Geology & raw materials":["Geology & raw materials","الجيولوجيا والمواد الخام"],"G7 Infrastructure":["Infrastructure","البنية التحتية"],"G8 Terrain":["Terrain","التضاريس"]};
+
+/* ---------- the fourteen steps ---------- */
+const STEPS=[
+ {k:["Dibba Al Fujairah","دبا الفجيرة"],t:["A town that grew towards its cement plant.","مدينة امتدت نحو مصنع الإسمنت."],
+  b:["The Ghob cement plant, with two kilns and <b>4.0 Mt</b> of clinker a year, has worked on the edge of Dibba since <b>1979</b>. The study area is the municipality's <b>51</b> zones, <b>552 km²</b> between the Hajar Mountains and the Gulf of Oman. Each hexagon is 400 m across, shaded by population.",
+     "يعمل مصنع إسمنت غب بفرنين وطاقة <b>4.0</b> ملايين طن من الكلنكر سنويًا على طرف دبا منذ <b>1979</b>. منطقة الدراسة هي مناطق البلدية الـ<b>51</b> بمساحة <b>552 كم²</b> بين جبال الحجر وخليج عُمان. كل خلية سداسية عرضها 400 م ومظللة حسب السكان."],
+  s:{view:"dibba",hex:"pop",fac:"plant"},key:()=>[{c:C.blue,b:"1979",l:T("plant in operation","بدء تشغيل المصنع")},{c:"#7d8892",b:"552 km²",l:T("study area, 51 zones","منطقة الدراسة، 51 منطقة")},{c:"#b9c2c9",b:DB.fint(d3.sum(D.hex,h=>h.p)),l:T("residents, WorldPop 2020","ساكن، WorldPop 2020")}]},
+ {k:["Neighbours","الجيران"],t:["Nearly ten thousand people live within 5 km.","قرابة عشرة آلاف نسمة يسكنون على بُعد 5 كم."],
+  b:["Settlements now reach the plant's fence. <b>{P3}</b> residents live within 3 km and <b>{P5}</b> within 5 km, and Dibba town centre is <b>6.9 km</b> away.",
+     "وصلت المساكن إلى سور المصنع. يسكن <b>{P3}</b> ساكن على بُعد 3 كم و<b>{P5}</b> على بُعد 5 كم، ومركز مدينة دبا على بُعد <b>6.9 كم</b>."],
+  s:{view:"dibba",hex:"pop",fac:"plant",rings:1},key:()=>[{c:C.RD,b:DB.fint(D.byId.Existing.p3),l:T("residents within 3 km","ساكن ضمن 3 كم")},{c:C.OR,b:DB.fint(D.byId.Existing.p5),l:T("residents within 5 km","ساكن ضمن 5 كم")}]},
+ {k:["ERA5 winds 2015–2024","رياح ERA5 2015–2024"],t:["Two winds carry the dust in two directions.","ريحان تحملان الغبار في اتجاهين."],
+  b:["Ten years of hourly winds show two regimes: westerlies at night and in winter–spring (<b>W {KW}%</b> of hours) blow dust towards the town, and the day-time sea breeze from the east-south-east (<b>{KE}%</b>) blows it inland.",
+     "تكشف رياح عشر سنوات بالساعة نظامين: رياح غربية ليلًا وفي الشتاء والربيع (<b>{KW}%</b> من الساعات) تدفع الغبار نحو المدينة، ونسيم البحر نهارًا من الشرق والجنوب الشرقي (<b>{KE}%</b>) يدفعه إلى الداخل."],
+  s:{view:"dibba",hex:"faint",fac:"plant",chart:"rose"},key:()=>[{c:C.RD,b:D.kpi.W+"%",l:T("westerly, towards Dibba town","غربية، نحو مدينة دبا")},{c:C.OR,b:D.kpi.ESE+"%",l:T("ESE sea breeze, inland","نسيم البحر من ESE، إلى الداخل")},{c:"#b9c2c9",b:(D.wind.calm*100).toFixed(1)+"%",l:T("calm hours","ساعات سكون")}]},
+ {k:["Wind-weighted exposure","التعرض المرجّح بالرياح"],t:["Exposure is highest in the town and along the wadis.","التعرض أعلى في المدينة وعلى امتداد الأودية."],
+  b:["Weighting every hexagon by distance and by how often the wind blows towards it gives an exposure index. The highest class (<b>red</b>) surrounds the plant; the westerly lobe reaches the edge of Dibba town and the sea-breeze lobe the villages of Wadi Al Fay.",
+     "ترجيح كل خلية بالمسافة وبعدد ساعات هبوب الريح نحوها يعطي مؤشر التعرض. أعلى فئة (<b>الأحمر</b>) تحيط بالمصنع؛ ويصل الامتداد الغربي إلى طرف مدينة دبا، وامتداد نسيم البحر إلى قرى وادي الفي."],
+  s:{view:"dibba",hex:"E",fac:"plant"},key:()=>RAMPK([["1","very low","منخفض جدًا"],["2","low","منخفض"],["3","moderate","متوسط"],["4","high","مرتفع"],["5","very high","مرتفع جدًا"]]),note:["Exposure class, ERA5 rose × exp(−d / 2.5 km)","فئة التعرض، وردة ERA5 × exp(−d / 2.5 كم)"]},
+ {k:["Hexagon risk matrix","مصفوفة المخاطر"],t:["Exposure × people = risk.","التعرض × السكان = المخاطر."],
+  b:["Crossing the exposure class (likelihood) with the population class (severity) of each hexagon places them on a <b>5 × 5</b> risk matrix. The high and very high cells hold the hexagons of Dibba town and the villages next to the plant.",
+     "تقاطع فئة التعرض (الاحتمال) مع فئة السكان (الشدة) لكل خلية يضعها على مصفوفة مخاطر <b>5 × 5</b>. الخانات المرتفعة والمرتفعة جدًا تضم خلايا مدينة دبا والقرى المجاورة للمصنع."],
+  s:{view:"dibba",hex:"risk",fac:"plant",chart:"matrix"},key:()=>[{c:C.GD,b:"Low",l:T("score 1–4","الدرجة 1–4")},{c:C.YE,b:"Medium",l:T("score 5–9","الدرجة 5–9")},{c:C.OR,b:"High",l:T("score 10–14","الدرجة 10–14")},{c:C.RD,b:"Very high",l:T("score 15–25","الدرجة 15–25")}]},
+ {k:["18 criteria, 8 groups","18 معيارًا في 8 مجموعات"],t:["People and wind carry the most weight.","السكان والرياح يحملان الوزن الأكبر."],
+  b:["Eighteen criteria, from distance to settlements to slope and limestone, were rescaled from 0 to 1 and weighted by hierarchical AHP. The weights are consistent (<b>CR = {CR}</b>, well under 0.10); population and receptors weigh most.",
+     "أعيد قياس ثمانية عشر معيارًا، من البعد عن المساكن إلى الميل والحجر الجيري، من 0 إلى 1، ووُزنت بتحليل AHP الهرمي. الأوزان متسقة (<b>CR = {CR}</b>، أقل بكثير من 0.10)، والسكان والمستقبلات لهم الوزن الأكبر."],
+  s:{view:"dibba",hex:"faint",fac:"plant",chart:"ahp"},key:()=>D.ahp.groups.slice().sort((a,b)=>b.w-a.w).slice(0,5).map(g=>({c:C.navy,b:(g.w*100).toFixed(1)+"%",l:T(GRP[g.n][0],GRP[g.n][1])})),note:["Group weights, hierarchical AHP","أوزان المجموعات، AHP الهرمي"]},
+ {k:["Exclusion mask","قناع الاستبعاد"],t:["Most of Dibba is off-limits.","معظم دبا خارج الحسبان."],
+  b:["Settlements, schools and hospitals with buffers, Wadi Wurayah National Park, flood zones, farms and slopes over 30% exclude most land. Only <b>{F1} km²</b> survive a strict mask and <b>{F2} km²</b> a planning mask.",
+     "تستبعد المساكن والمدارس والمستشفيات مع نطاقاتها، ومحمية وادي الوريعة، ومناطق الفيضانات، والمزارع، والمنحدرات فوق 30% معظم الأرض. لا يبقى سوى <b>{F1} كم²</b> في القناع الصارم و<b>{F2} كم²</b> في قناع التخطيط."],
+  s:{view:"dibba",hex:"feas",fac:"plant"},key:()=>[{c:"#c9cfd4",b:"489 km²",l:T("excluded (planning mask)","مستبعدة (قناع التخطيط)")},{c:C.GL,b:D.kpi.feasS2+" km²",l:T("feasible, planning mask","ملائمة، قناع التخطيط")},{c:C.GD,b:D.kpi.feasS1+" km²",l:T("feasible, strict mask","ملائمة، القناع الصارم")}]},
+ {k:["Suitability","الملاءمة"],t:["A belt of gravel plains west of the plant.","حزام من السهول الحصوية غرب المصنع."],
+  b:["The weighted overlay leaves the most suitable land in the wadi floors from Dhaher Al Safwa to Al Busseira. Three regions are large enough for a <b>1.2 km²</b> plant: <b>A1</b> Al Busseira, <b>A2</b> next to the plant and <b>A3</b> Dhaher Al Safwa.",
+     "يترك التراكب الموزون أنسب الأراضي في بطون الأودية من ظاهر الصفوة إلى البصيرة. ثلاث مناطق كبيرة بما يكفي لمصنع مساحته <b>1.2 كم²</b>: <b>A1</b> البصيرة، و<b>A2</b> بجوار المصنع، و<b>A3</b> ظاهر الصفوة."],
+  s:{view:"dibba",hex:"S",fac:"alt",labels:["A1","A2","A3"]},key:()=>[1,2,3,4,5].reverse().map(k=>({c:DB.SUIT[k-1],b:String(k),l:T(["very low","low","moderate","high","very high"][k-1],["منخفضة جدًا","منخفضة","متوسطة","مرتفعة","مرتفعة جدًا"][k-1])})),note:["Best suitability class of the buildable land in each hexagon (planning mask)","أعلى فئة ملاءمة للأرض القابلة للبناء في كل خلية (قناع التخطيط)"]},
+ {k:["Ranking","الترتيب"],t:["Every alternative cuts exposure, by 52–90%.","كل البدائل تخفض التعرض بنسبة 52–90%."],
+  b:["A3 scores highest (S = <b>0.689</b>) but sits on a plateau at 761 m. A1 is flat, has room to expand and cuts the exposure index by <b>90%</b>. A2 is the flattest and best connected, but stays next to the old plant.",
+     "يحصل A3 على أعلى درجة (S = <b>0.689</b>) لكنه على هضبة بارتفاع 761 م. أما A1 فمستوٍ وفيه مجال للتوسعة ويخفض مؤشر التعرض بنسبة <b>90%</b>. وA2 هو الأكثر استواءً والأفضل اتصالًا، لكنه يبقى بجوار المصنع القديم."],
+  s:{view:"dibba",hex:"faint",fac:"alt",labels:["A1","A2","A3"]},key:()=>["A1","A3","A2"].map(k=>({c:C.rec,b:"−"+D.byId[k].peir+"%",l:T(D.byId[k].en+" · S "+D.byId[k].S,D.byId[k].ar+" · S "+D.byId[k].S)})),note:["Change in the wind-weighted exposure index","التغير في مؤشر التعرض المرجّح بالرياح"]},
+ {k:["Case 3 · the adjacent site","الحالة 3 · الموقع المجاور"],t:["Next door is not away.","الجوار ليس ابتعادًا."],
+  b:["A dust-reach test asks a simpler question: who lives inside the plant's dust zone, 3 km all round and 5 km downwind? At A2, <b>{A2R}</b> residents do, against <b>{ER}</b> today, and <b>{SH}%</b> of them are the same people. A2 does not solve the problem.",
+     "يطرح اختبار وصول الغبار سؤالًا أبسط: من يسكن داخل نطاق غبار المصنع، 3 كم من كل الاتجاهات و5 كم مع الريح؟ في A2 يسكنه <b>{A2R}</b> ساكن مقابل <b>{ER}</b> اليوم، و<b>{SH}%</b> منهم هم الأشخاص أنفسهم. A2 لا يحل المشكلة."],
+  s:{view:"dibba",hex:"pop",fac:"case3",zones:["Existing","A2","A1"]},key:()=>[{c:C.RD,b:DB.fint(D.kpi.rrE),l:T("in the existing plant's zone","في نطاق المصنع الحالي")},{c:C.OR,b:DB.fint(D.kpi.rrA2),l:T("in A2's zone, next door","في نطاق A2 المجاور")},{c:C.GD,b:DB.fint(D.kpi.rrA1),l:T("in A1's zone, Al Busseira","في نطاق A1، البصيرة")}]},
+ {k:["Case 2 · inside Dibba","الحالة 2 · داخل دبا"],t:["Inside Dibba, the best site cuts the dust reach by 95%.","داخل دبا، يخفض أفضل موقع وصول الغبار بنسبة 95%."],
+  b:["Mapping the dust reach for every buildable hexagon shows that no land inside Dibba keeps every home out of the zone: the only dust-free land lies in the national park and on steep slopes. The best site, <b>D1</b> on the Al Busseira plain, reaches <b>{D1R}</b> residents.",
+     "رسم وصول الغبار لكل خلية قابلة للبناء يبيّن أنه لا توجد أرض داخل دبا تُبقي كل المساكن خارج النطاق: الأرض الوحيدة الخالية من الغبار في المحمية وعلى المنحدرات. أفضل موقع، <b>D1</b> في سهل البصيرة، يصل غباره إلى <b>{D1R}</b> ساكنًا."],
+  s:{view:"dibba",hex:"R",fac:"dibba",zones:["D1"],labels:["D1"]},key:()=>RAMPK([["0","residents reached","ساكن"],["1–50","residents","ساكن"],["50–250","residents","ساكن"],["250–1k","residents","ساكن"],["> 1k","residents","ساكن"]]),note:["Residents inside the dust zone of a plant placed on each buildable hexagon","السكان داخل نطاق غبار مصنع يوضع في كل خلية قابلة للبناء"]},
+ {k:["Case 1 · beyond Dibba","الحالة 1 · خارج دبا"],t:["To reach no home at all, the plant must move inland.","حتى لا يصل الغبار إلى أي مسكن، يجب نقل المصنع إلى الداخل."],
+  b:["Repeating the test over <b>5,187 km²</b> of UAE land finds <b>{DFR} km²</b> of buildable land whose dust zone reaches nobody. The best of it, <b>R1</b>, lies on a gravel plain in inland Ras Al Khaimah, 35 km from the plant and 3.7 km from the railway.",
+     "تكرار الاختبار على <b>5,187 كم²</b> من أراضي الإمارات يجد <b>{DFR} كم²</b> من الأراضي القابلة للبناء لا يصل غبارها إلى أحد. أفضلها <b>R1</b> في سهل حصوي في الداخل برأس الخيمة، على بُعد 35 كم من المصنع و3.7 كم من سكة الحديد."],
+  s:{view:"region",rhex:"R",fac:"regional",labels:["R1","R3","R5"]},key:()=>RAMPK([["0","residents reached","ساكن"],["1–50","residents","ساكن"],["50–250","residents","ساكن"],["250–1k","residents","ساكن"],["> 1k","residents","ساكن"]]),note:["1-km hexagons over buildable UAE land; R2 and R4 are mountain tops","سداسيات 1 كم على أراضي الإمارات القابلة للبناء؛ R2 وR4 قمم جبلية"]},
+ {k:["Permanent site P1","الموقع الدائم P1"],t:["A site that stays dust-free as villages grow.","موقع يبقى خاليًا من الغبار مع نمو القرى."],
+  b:["Growing every settlement by 1 km leaves one large dust-free patch: <b>{PK} km²</b> at the core of the R1 plain. The permanent site <b>P1</b> holds the 1.2 km² plant and a 2.4 km² expansion reserve, provided no new housing is allowed inside its dust zone.",
+     "تنمية كل تجمع سكني بمقدار 1 كم تترك رقعة كبيرة واحدة خالية من الغبار: <b>{PK} كم²</b> في قلب سهل R1. يتسع الموقع الدائم <b>P1</b> للمصنع بمساحة 1.2 كم² ولاحتياطي توسعة 2.4 كم²، بشرط منع أي سكن جديد داخل نطاق غباره."],
+  s:{view:"p1",rhex:"P",fac:"perm",zones:["P1"],labels:["P1"]},key:()=>[{c:C.GD,b:D.kpi.permKm2+" km²",l:T("dust-free after +1 km growth","خالية من الغبار بعد نمو 1 كم")},{c:C.GL,b:"0",l:T("residents in P1's dust zone","ساكن في نطاق P1")},{c:C.settle,b:"35 km",l:T("from the existing plant","من المصنع الحالي")}]},
+ {k:["Your turn","دورك"],t:["Move the plant yourself.","انقل المصنع بنفسك."],
+  b:["Open the interactive map, switch layers, and place the plant at any candidate to see its dust zone and the residents inside it.",
+     "افتح الخريطة التفاعلية، وبدّل الطبقات، وضع المصنع في أي موقع مرشح لترى نطاق غباره وعدد السكان داخله."],
+  s:{view:"dibba",hex:"R",fac:"all",zones:["Existing","D1"]},ends:1,key:()=>[{c:C.RD,b:DB.fint(D.kpi.rrE),l:T("today, Ghob","اليوم، غب")},{c:C.OR,b:DB.fint(D.kpi.rrA2),l:T("Case 3, A2 next door","الحالة 3، A2 المجاور")},{c:C.YE,b:DB.fint(D.kpi.rrD1),l:T("Case 2, best inside Dibba","الحالة 2، الأفضل داخل دبا")},{c:C.GD,b:"0",l:T("Case 1 and P1, inland","الحالة 1 وP1، في الداخل")}]}
+];
+const fillText=s=>s.replace(/\{(\w+)\}/g,(m,k)=>({P3:DB.fint(D.byId.Existing.p3),P5:DB.fint(D.byId.Existing.p5),KW:K.W,KE:K.ESE,CR:K.cr,F1:K.feasS1,F2:K.feasS2,A2R:DB.fint(K.rrA2),ER:DB.fint(K.rrE),SH:K.shared,D1R:DB.fint(K.rrD1),DFR:K.dfReg,PK:K.permKm2})[k]??m);
+
+/* ---------- progress bar ---------- */
+const prog=document.getElementById("prog");let si=0;
+CH.forEach((ch,ci)=>{for(let i=0;i<ch.n;i++){const b=document.createElement("button");b.type="button";const k=si++;b.dataset.i=k;b.innerHTML="<i></i>";
+  b.setAttribute("aria-label",T(`Step ${k+1}: `,`الخطوة ${k+1}: `)+T(ch.en,ch.ar));b.onclick=()=>go(k);prog.appendChild(b)}
+  if(ci<CH.length-1){const g=document.createElement("span");g.className="gap";prog.appendChild(g)}});
+const chOf=i=>{let a=0;for(const ch of CH){if(i<a+ch.n)return ch;a+=ch.n}};
+
+/* ---------- map ---------- */
+function frame(v){
+  if(v==="region")return D.region.win;
+  if(v==="p1"){const [x,y]=D.byId.P1.xy;const dx=.16,dy=.13;return {type:"Polygon",coordinates:[[[x-dx,y-dy],[x-dx,y+dy],[x+dx,y+dy],[x+dx,y-dy],[x-dx,y-dy]]]}}
+  return D.loc}
+function layout(v){
+  W=innerWidth;H=innerHeight;const mob=W<=820;
+  svg.attr("width",W).attr("height",mob?Math.max(H,760):H);
+  if(mob){const tb=document.querySelector(".text").getBoundingClientRect();const kt=tb.bottom+12;document.getElementById("key").style.top=kt+"px";
+    const top=kt+(document.getElementById("key").offsetHeight||60)+8;box=[[16,top],[W-16,Math.max(top+300,H-76)]]}
+  else{const tw=Math.min(390,W*.30)+64;box=AR?[[300+40,72],[W-tw-20,H-70]]:[[tw+20,72],[W-310,H-70]]}
+  proj=d3.geoMercator().fitExtent(box,{type:"Feature",geometry:frame(v)});path=d3.geoPath(proj);
+}
+const popc=d3.scaleThreshold().domain([1,25,100,400]).range(["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"]);
+function draw(){
+  svg.selectAll("*").remove();
+  L.base=svg.append("g");DB.basemap(L.base,proj,path,D.loc,W,+svg.attr("height"),"glow");
+  L.map=svg.append("g");
+  L.rhex=L.map.append("g").attr("opacity",0);
+  L.rsel=L.rhex.selectAll("path").data(D.region.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.3).attr("fill","#ddd");
+  L.hex=L.map.append("g");
+  L.hsel=L.hex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.5).attr("fill","#eee")
+    .on("pointermove",(e,h)=>tip(e,`<b>${h.z}</b>${DB.fint(h.p)} ${T("residents","ساكن")}<br>${T("Exposure class","فئة التعرض")}: ${h.ec||"–"} · ${T("suitability","الملاءمة")}: ${h.sc||"–"}<br>${T("Residents reached by a plant here","السكان الذين يصلهم غبار مصنع هنا")}: ${DB.fint(h.rr)}`)).on("pointerleave",untip);
+  L.zones=svg.append("g");L.rings=svg.append("g");L.fac=svg.append("g");L.chart=svg.append("g");
+}
+const tipEl=document.getElementById("tip");
+function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-250);tipEl.style.left=x+"px";tipEl.style.top=(e.clientY+14)+"px"}
+function untip(){tipEl.style.opacity=0}
+function render(st,first){
+  const dur=first?0:700,dib=st.view==="dibba";
+  const F={pop:h=>popc(h.p),faint:()=>"#e9ecef",E:h=>DB.ecol(h.ec),risk:h=>DB.kcol(h.k),S:h=>DB.scol(h.sc),feas:h=>h.f>.5?C.GD:h.f>.15?C.GL:"#d9dde1",R:h=>h.f>.25?DB.rcol(h.rc):"#e4e7ea"};
+  L.hsel.transition().duration(dur).attr("fill",F[st.hex||"faint"]).attr("fill-opacity",st.hex?.92:.6);
+  L.hex.transition().duration(dur).attr("opacity",dib?(st.chart?.3:1):0);L.hex.style("pointer-events",dib&&!st.chart?"auto":"none");
+  const RF={R:h=>h.st?C.settle:h.f?DB.rcol(h.rc):"#e7eaed",P:h=>h.st?C.RD:h.pm?C.GD:h.f&&h.rc===0?C.GL:"#eef0f2"};
+  L.rsel.attr("fill",RF[st.rhex||"R"]);L.rhex.transition().duration(dur).attr("opacity",dib?0:.92);
+  L.base.transition().duration(dur).attr("opacity",st.chart?.4:1);
+  drawZones(st,dur);drawRings(st,dur);drawFac(st,dur);drawChart(st,dur);
+}
+function drawZones(st,dur){const g=L.zones;g.selectAll("*").remove();if(!st.zones)return;const col={Existing:C.RD,A2:C.OR,A1:C.GD,A3:C.YE,D1:C.GD,P1:C.ink};
+  st.zones.forEach(k=>{g.append("path").datum(D.zones[k]).attr("d",path).attr("fill",col[k]).attr("fill-opacity",k==="P1"?.04:.16).attr("stroke",col[k]).attr("stroke-width",2).attr("stroke-dasharray",k==="A2"||k==="P1"?"6 4":null).attr("opacity",0).transition().duration(dur).attr("opacity",1)})}
+function drawRings(st,dur){const g=L.rings;g.selectAll("*").remove();if(!st.rings)return;const P=D.byId.Existing;
+  [[3,C.RD],[5,C.OR]].forEach(([km,c])=>{const circ=d3.geoCircle().center(P.xy).radius(km/111.32)();g.append("path").datum(circ).attr("d",path).attr("fill","none").attr("stroke",c).attr("stroke-width",2).attr("stroke-dasharray","5 4");
+    const [x,y]=proj([P.xy[0],P.xy[1]+km/111.32]);g.append("text").attr("x",x).attr("y",y-6).attr("text-anchor","middle").style("font","700 14px var(--sans)").attr("fill",c).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).text(km+" km")})}
+function drawFac(st,dur){
+  const g=L.fac;g.selectAll("*").remove();const G=g.append("g").attr("opacity",0);G.transition().duration(dur).attr("opacity",st.chart?.3:1);const mob=W<=820;
+  const show={plant:["Existing"],alt:["Existing","A1","A2","A3"],case3:["Existing","A1","A2"],dibba:["Existing","D1","D2","D3","D4","D5"],regional:["Existing","R1","R2","R3","R4","R5"],perm:["P1","R3"],all:["Existing","A1","A2","A3","D1","P1"]}[st.fac]||[];
+  show.forEach(id=>{const s=D.byId[id];const [x,y]=proj(s.xy);if(x<-50||x>W+50||y<-50||y>H+50)return;let sym;
+    if(s.kind==="existing")sym=DB.plant(G,x,y,{size:mob?12:15});
+    else sym=DB.star(G,x,y,{rec:!(id==="R2"||id==="R4"||id==="R3"&&st.fac==="perm"),area:mob?220:320,col:s.kind==="perm"||id==="D1"||id==="R1"?C.GD:C.rec});
+    sym.on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${s.S?"S = "+s.S+"<br>":""}${T("Residents in dust zone","السكان في نطاق الغبار")}: ${DB.fint(s.rr||0)}`)).on("pointerleave",untip)});
+  (st.labels||[]).forEach(id=>{const s=D.byId[id];const [x,y]=proj(s.xy);const right=x<(box[0][0]+box[1][0])/2+40;
+    G.append("text").attr("x",x+(right?14:-14)).attr("y",y+4).attr("text-anchor",right?"start":"end").style("font",`700 ${mob?12:14}px var(--sans)`).attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).attr("stroke-linejoin","round").text(s.kind==="regional"?s.id:(AR?s.ar:s.en))});
+}
+function drawChart(st,dur){
+  const g=L.chart;g.selectAll("*").remove();if(!st.chart)return;
+  const [[x0,y0],[x1,y1]]=box;const w=Math.min(600,x1-x0),h=Math.min(420,(y1-y0)*.74);const ox=x0+(x1-x0-w)/2,oy=y0+(y1-y0-h)/2;
+  const G=g.append("g").attr("transform",`translate(${ox},${oy})`).attr("opacity",0);G.transition().delay(dur*.4).duration(500).attr("opacity",1);
+  G.append("rect").attr("x",-28).attr("y",-40).attr("width",w+56).attr("height",h+92).attr("fill","#fff").attr("opacity",.92);
+  const lab=(x,y,t,a,o)=>G.append("text").attr("x",x).attr("y",y).attr("text-anchor",a||"start").style("font",(o&&o.f)||"13px var(--sans)").attr("fill",(o&&o.c)||C.ink2).text(t);
+  if(st.chart==="rose"){
+    const cx=w/2,cy=h/2+6,R=Math.min(w,h)/2-30,F=D.wind.F,mx=d3.max(F),r=d3.scaleLinear().domain([0,mx]).range([0,R]);
+    [.05,.1,.15,.2].forEach(v=>{G.append("circle").attr("cx",cx).attr("cy",cy).attr("r",r(v)).attr("fill","none").attr("stroke","#333").attr("stroke-width",.6);
+      G.append("text").attr("x",cx+4).attr("y",cy-r(v)-3).style("font","11px var(--sans)").attr("fill",C.ink2).text(Math.round(v*100)+"%")});
+    [["N",0],["E",90],["S",180],["W",270]].forEach(([t,a])=>{const rad=(a-90)*Math.PI/180;G.append("line").attr("x1",cx).attr("y1",cy).attr("x2",cx+Math.cos(rad)*(R+6)).attr("y2",cy+Math.sin(rad)*(R+6)).attr("stroke","#333").attr("stroke-width",.6);
+      G.append("text").attr("x",cx+Math.cos(rad)*(R+18)).attr("y",cy+Math.sin(rad)*(R+18)+5).attr("text-anchor","middle").style("font","700 14px var(--sans)").attr("fill",C.ink).text(t)});
+    const arc=d3.arc();F.forEach((v,k)=>{const a0=(k*22.5-10)*Math.PI/180,a1=(k*22.5+10)*Math.PI/180;
+      G.append("path").attr("transform",`translate(${cx},${cy})`).attr("d",arc({innerRadius:4,outerRadius:r(v),startAngle:a0,endAngle:a1})).attr("fill",DB.rcol(Math.min(4,Math.floor(v/mx*4.99)))).attr("stroke","#fff")});
+    lab(AR?w:0,-14,T("Wind direction (from), share of hours, ERA5 2015–2024","اتجاه الريح (من)، نسبة الساعات، ERA5 2015–2024"),AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+  if(st.chart==="ahp"){
+    const gr=D.ahp.groups.slice().sort((a,b)=>b.w-a.w);const y=d3.scaleBand().domain(gr.map(d=>d.n)).range([0,h]).padding(.25),x=d3.scaleLinear().domain([0,.3]).range([0,w-190]);
+    gr.forEach(d=>{const yy=y(d.n),xx=AR?w-170-x(d.w):170;
+      G.append("rect").attr("x",xx).attr("y",yy).attr("width",x(d.w)).attr("height",y.bandwidth()).attr("fill",d.w>=.2?C.GD:d.w>=.11?C.GL:C.YE);
+      lab(AR?w-160:160,yy+y.bandwidth()/2+5,T(GRP[d.n][0],GRP[d.n][1]),AR?"start":"end",{c:C.ink,f:"14px var(--sans)"});
+      lab(AR?xx-6:xx+x(d.w)+6,yy+y.bandwidth()/2+5,(d.w*100).toFixed(1)+"%",AR?"end":"start",{c:C.ink,f:"700 14px var(--sans)"})});
+    lab(AR?w:0,-14,T("AHP group weights · CR = ","أوزان مجموعات AHP · CR = ")+D.ahp.CR,AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+  if(st.chart==="matrix"){
+    const n=5,s=Math.min(w,h)/n*.9,gx=(w-s*n)/2,gy=(h-s*n)/2-6;const M=G.append("g").attr("transform",`translate(${gx},${gy})`);
+    const band=v=>v>=15?C.RD:v>=10?C.OR:v>=5?C.YE:C.GD;const RM=D.hexRisk;
+    for(let l=1;l<=5;l++)for(let im=1;im<=5;im++){const xx=AR?(5-im)*s:(im-1)*s;M.append("rect").attr("x",xx).attr("y",(5-l)*s).attr("width",s-2).attr("height",s-2).attr("fill",band(l*im)).attr("opacity",.85);
+      const v=RM[l-1][im-1];M.append("text").attr("x",xx+s/2-1).attr("y",(5-l)*s+s/2+6).attr("text-anchor","middle").style("font","700 17px var(--serif)").attr("fill",l*im>=10?"#fff":C.ink).text(v||"")}
+    M.append("text").attr("x",s*n/2).attr("y",s*n+24).attr("text-anchor","middle").style("font","13px var(--sans)").attr("fill",C.ink2).text(T("severity (population) →","الشدة (السكان) ←"));
+    M.append("text").attr("transform",`translate(${AR?s*n+18:-12},${s*n/2}) rotate(-90)`).attr("text-anchor","middle").style("font","13px var(--sans)").attr("fill",C.ink2).text(T("likelihood (exposure) →","الاحتمال (التعرض) →"));
+    lab(AR?w:0,-14,T("Hexagons per cell, 5 × 5 risk matrix","عدد الخلايا في كل خانة، مصفوفة مخاطر 5 × 5"),AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  }
+}
+
+/* ---------- text and key ---------- */
+function go(i,first){
+  i=Math.max(0,Math.min(STEPS.length-1,i));if(i===cur&&!first)return;cur=i;const st=STEPS[i],ch=chOf(i);
+  document.getElementById("kick").innerHTML=`<i style="background:${ch.c}"></i>${T(ch.en,ch.ar)} · ${st.k[AR?1:0]}`;
+  document.getElementById("title").textContent=st.t[AR?1:0];
+  document.getElementById("body").innerHTML=fillText(st.b[AR?1:0]);
+  document.getElementById("ends").innerHTML=st.ends?`<a class="p" href="../web/${AR?"?lang=ar":""}">${T("Explore the map","استكشف الخريطة")} <span class="arr">→</span></a><a href="../paper/${AR?"?lang=ar":""}">${T("Read the paper","اقرأ الورقة")}</a><a href="../data/${AR?"?lang=ar":""}">${T("Data and code","البيانات والشيفرة")}</a>`:"";
+  const keys=st.key();document.getElementById("key").innerHTML=keys.map((r,k)=>`<div class="row" style="animation-delay:${k*70}ms"><i class="sw" style="background:${r.c}"></i><div class="lab"><b><span dir="ltr" style="unicode-bidi:isolate">${r.b}</span></b>${r.l}</div></div>`).join("")+(st.note?`<div class="note">${st.note[AR?1:0]}</div>`:"");
+  prog.querySelectorAll("button").forEach(b=>{const k=+b.dataset.i;b.className=k<i?"done":k===i?"on":"";b.setAttribute("aria-current",k===i?"step":"false")});
+  document.getElementById("prev").disabled=i===0;document.getElementById("nextl").textContent=i===STEPS.length-1?T("Open the map","افتح الخريطة"):T("Next","التالي");
+  history.replaceState(null,"","#step-"+(i+1));
+  if(innerWidth<=820||st.s.view!==view||first){view=st.s.view;layout(view);draw();render(st.s,true)}else render(st.s,false);
+}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>{if(cur===STEPS.length-1)location.href="../web/"+(AR?"?lang=ar":"");else go(cur+1)};
+addEventListener("keydown",e=>{const f=AR?"ArrowLeft":"ArrowRight",b=AR?"ArrowRight":"ArrowLeft";if(e.key===f||e.key===" "&&e.target===document.body){e.preventDefault();go(cur+1)}else if(e.key===b)go(cur-1);else if(e.key==="Escape")location.href="../"});
+let tx0=null;addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60){(dx<0)!==AR?go(cur+1):go(cur-1)}tx0=null},{passive:true});
+DB.load("../").then(d=>{D=d;K=D.kpi;
+  DB.credit(d3.select("#osm"));d3.select("#osm").html(T("Winds: ERA5 · population: WorldPop 2020 · ","الرياح: ERA5 · السكان: WorldPop 2020 · ")+d3.select("#osm").html());svg=d3.select("#vis");
+  const m=/step-(\d+)/.exec(location.hash);go(m?+m[1]-1:0,true);
+  document.getElementById("load").classList.add("gone");
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout(view);draw();render(STEPS[cur].s,true)},150)});window.READY=1;
+});
+</script>
+</body>
+</html>
