@@ -153,7 +153,7 @@ for k,(a,v) in enumerate([('Robust dust-free patch (km²)',PM['core_km2']),('Pla
 widths(ws,{'A':40,'B':20,'C':14,'D':14,'E':14,'F':16,'G':16,'H':14,'I':16,'J':14,'K':12,'L':14,'M':16})
 
 # ---------------- README ----------------
-ws=wb.create_sheet('README',0); title(ws,'Dibba cement plant relocation — AHP, criteria and risk workbook','Companion to: Geospatial multi-criteria siting for relocating a cement plant (Alkamel et al.)')
+ws=wb.create_sheet('README',0); title(ws,'Dibba cement plant relocation — AHP, criteria and risk workbook','Companion to: Spatial Decision Intelligence for Industrial Relocation (Alkamel et al.)')
 rows=[('Sheet','Content'),('Criteria','18 criteria: data source, 0–1 rescaling, initial vs AHP weights, rank'),('Initial weights','Initial weights (%) set by the authors; total 100 % (blue = editable)'),
       ('AHP groups','8 × 8 Saaty matrix of the groups; eigenvector, λmax, CI, CR'),('AHP local','Local matrices within each group with CR'),('Final weights','Global weight = group × local weight; Python check column'),
       ('Site ranking','Alternative sites A1–A3 scores'),('Sensitivity','One-at-a-time ±20 % and Monte Carlo results'),('Exclusion mask','Area excluded by each constraint, scenarios S1 and S2'),
