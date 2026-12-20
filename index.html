@@ -6,7 +6,7 @@
 <title>Spatial Decision Intelligence for Industrial Relocation · Dibba Al Fujairah</title>
 <meta name="description" content="GIS multi-criteria siting, wind-weighted dust exposure and dust-reach analysis for relocating the Ghob cement plant in Dibba Al Fujairah, UAE: a story, an interactive map, the data and the code.">
 <meta name="theme-color" content="#0b1116">
-<meta name="author" content="Mohamed A. Alkamel et al.">
+<meta name="author" content="Mohamed A. Alkamel, Hassan Salem Al Yamahi, Awatf Al Dhanhani, Amna Al Kaabi, Mona Alyamahi, Saeed Alyamahi, Ahmed Ali, Roaa Gamar, Rami Abdullah, Huda Al Suraidi, Maryam Al Dhanhani">
 <meta property="og:title" content="Spatial Decision Intelligence for Industrial Relocation: cement plant siting in Dibba Al Fujairah, UAE">
 <meta property="og:description" content="2,900 residents live inside the dust zone of the Ghob cement plant. The best site inside Dibba cuts that by 95%; a permanent site inland keeps every home dust-free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,8 +126,8 @@ q("#steps").innerHTML=[["Data","البيانات","Copernicus GLO-30, Sentinel-2
  ["Suitability","الملاءمة المكانية","Eighteen criteria in eight groups, weighted by hierarchical AHP (CR < 0.01), combined under an exclusion mask.","ثمانية عشر معيارًا ضمن ثماني مجموعات، تُرجَّح بعملية التحليل الهرمي (نسبة الاتساق CR < 0.01)، وتُدمج بالتراكب الموزون بعد تطبيق قناع الاستبعاد."],
  ["Dust reach","مدى وصول الغبار","A dust-reach test (3 km all round, 5 km downwind) counts residents for any site and defines three decision cases.","اختبار مدى وصول الغبار (3 كم في جميع الاتجاهات، و5 كم في اتجاه الرياح) يقدّر عدد السكان المتأثرين لأي موقع، ويُبنى عليه ثلاثة سيناريوهات للقرار."]]
  .map(([e,a,de,da],i)=>`<div><em>0${i+1}</em><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
-q("#cite").innerHTML=T("<b>Cite</b><br>Alkamel MA, et al. Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.",
-  "<b>الاستشهاد</b><br>Alkamel MA, et al. Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد للنشر، 2026.");
+q("#cite").innerHTML=T("<b>Cite</b><br>Alkamel MA, Al Yamahi HS, Al Dhanhani A, Al Kaabi A, Alyamahi M, Alyamahi S, Ali A, Gamar R, Abdullah R, Al Suraidi H, Al Dhanhani M. Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. Manuscript in preparation, 2026.",
+  "<b>الاستشهاد</b><br>Alkamel MA, Al Yamahi HS, Al Dhanhani A, Al Kaabi A, Alyamahi M, Alyamahi S, Ali A, Gamar R, Abdullah R, Al Suraidi H, Al Dhanhani M. Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE. مخطوطة قيد الإعداد للنشر، 2026.");
 q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Dust zones are a screening rule, not a dispersion model.","البيانات: CC BY 4.0 · الشيفرة: MIT<br>بيانات السكان: WorldPop 2020. يمثل نطاق الغبار قاعدة فرز أولية، ولا يُعدّ نموذجًا لانتشار الملوثات.");
 const MODES=[["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["R","Dust reach","مدى وصول الغبار"]];let mode="E",D,proj,hexes,fac,auto=null;
 q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");

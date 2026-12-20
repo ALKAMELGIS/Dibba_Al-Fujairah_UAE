@@ -1,7 +1,9 @@
 # Moving a cement plant away from its dust · Dibba Al Fujairah, UAE
 
 **Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE**
-Mohamed A. Alkamel et al. · Independent Researcher, Abu Dhabi
+Mohamed A. Alkamel, Hassan Salem Al Yamahi, Awatf Al Dhanhani, Amna Al Kaabi, Mona Alyamahi, Saeed Alyamahi, Ahmed Ali, Roaa Gamar, Rami Abdullah, Huda Al Suraidi, Maryam Al Dhanhani
+
+Mohamed A. Alkamel (Independent Researcher, Abu Dhabi; corresponding author) · Dibba Municipality · Parsons Corporation
 
 The Ghob cement plant has operated on the edge of Dibba since 1979, and **2,900** residents now live inside its dust zone (3 km all round, 5 km downwind). No buildable land inside Dibba keeps every home out of the zone; the best site, on the Al Busseira plain, cuts the residents reached to **157 (−95%)**. The adjacent site A2 leaves **98%** of the same residents downwind. A permanent site **35 km inland** in Ras Al Khaimah keeps every home dust-free, even after 1 km of settlement growth.
 

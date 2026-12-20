@@ -6,6 +6,36 @@ authors:
     given-names: Mohamed A.
     email: Alkamelgis@gmail.com
     affiliation: Independent Researcher, Abu Dhabi, United Arab Emirates
+  - family-names: Al Yamahi
+    given-names: Hassan Salem
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Al Dhanhani
+    given-names: Awatf
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Al Kaabi
+    given-names: Amna
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Alyamahi
+    given-names: Mona
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Alyamahi
+    given-names: Saeed
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Ali
+    given-names: Ahmed
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Gamar
+    given-names: Roaa
+    affiliation: Parsons Corporation, Kingdom of Saudi Arabia
+  - family-names: Abdullah
+    given-names: Rami
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Al Suraidi
+    given-names: Huda
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
+  - family-names: Al Dhanhani
+    given-names: Maryam
+    affiliation: Dibba Municipality, Dibba Al Fujairah, Fujairah, United Arab Emirates
 date-released: 2026-12-20
 license: MIT
 keywords: [cement plant relocation, GIS-MCDA, analytic hierarchy process, dust exposure, ERA5, site suitability, Dibba Al Fujairah, United Arab Emirates]
