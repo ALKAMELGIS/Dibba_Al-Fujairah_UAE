@@ -4,114 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Moving a Cement Plant Away From Its Dust · Map</title>
-<meta name="description" content="Interactive map: switch layers and move the Ghob cement plant to any candidate site in Dibba Al Fujairah to see its dust zone and the residents inside it.">
-<meta name="theme-color" content="#eceff1">
+<meta name="description" content="Interactive GIS map of the Dibba Al Fujairah cement-plant relocation study: dust reach, exposure, suitability, the 18 AHP criteria as rasters, vector layers, live vegetation indices and the hexagon risk matrix.">
+<meta name="theme-color" content="#0b1116">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="../assets/dbs.js?v=3"></script>
+<script src="../assets/dbs.js?v=4"></script>
 <script>window.LANG=DB.lang()</script>
 <style>
-:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;
-  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
-html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+:root{--bg:#f4f6f8;--card:#fff;--chip:#fff;--glass:rgba(255,255,255,.9);--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#dde3e8;--amber:#e08e0b;--hl:rgba(246,166,35,.14);
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+html[data-theme=dark]{--bg:#0b1116;--card:#111a21;--chip:#16212a;--glass:rgba(16,24,31,.9);--ink:#eef2f4;--ink2:#a6b5bf;--ink3:#6f808b;--line:#22313b;--amber:#f6a623}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Fraunces",serif;--sans:"IBM Plex Sans Arabic","Inter",sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 #map{position:fixed;inset:0;width:100%;height:100%;display:block;direction:ltr;cursor:grab}#map:active{cursor:grabbing}
-.panel{position:fixed;top:24px;inset-inline-start:32px;width:380px;z-index:3;max-height:calc(100% - 40px);overflow:auto;scrollbar-width:thin;padding-bottom:8px}
-.panel h2{font:700 26px/1.1 var(--serif);margin:0 0 6px}html[lang=ar] .panel h2{line-height:1.4}
-.big{font:700 64px/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;display:inline-block;border-bottom:4px solid var(--blue);padding-bottom:4px;transition:border-color .3s}
-.sub{color:var(--ink2);margin:8px 0 12px;font-size:15px}
-.lab{font:600 13px var(--sans);color:var(--ink2);margin:14px 0 6px;text-transform:none}
-.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);margin:0 0 6px;background:#fff}
-.seg button{flex:1 1 auto;border:0;background:none;padding:7px 8px;font:600 13.5px var(--sans);color:var(--ink);cursor:pointer;min-width:58px}
-.seg button+button{border-inline-start:1px solid var(--line)}
-.seg button.on{background:var(--ink);color:#fff}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);margin-top:12px}
-.facts div{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}.facts div:nth-child(odd){border-inline-end:1px solid var(--line)}
-.facts b{display:block;font:700 18px var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--ink2);margin-top:12px;background:#fff;border-inline-start:4px solid var(--rec);padding:8px 12px}
-.top{position:fixed;top:18px;inset-inline-end:24px;z-index:6;display:flex;gap:18px;align-items:center;font:600 15px var(--sans)}
-.top a{color:var(--ink2);text-decoration:none}.top a.h{color:var(--ink);font-weight:700}.top button{border:0;background:none;font:600 15px var(--sans);color:var(--ink2);cursor:pointer}
-.legend{position:fixed;inset-inline-end:24px;bottom:44px;z-index:3;background:rgba(255,255,255,.94);border:1px solid var(--line);padding:10px 12px;font-size:13px;min-width:210px}
-.legend .t{font-weight:700;margin-bottom:6px;color:var(--ink)}.legend .r{display:flex;align-items:center;gap:8px;margin:3px 0;color:var(--ink2)}.legend i{width:16px;height:12px;display:inline-block}
-.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:14px;line-height:1.35;z-index:8;opacity:0;max-width:260px;box-shadow:0 4px 18px rgba(22,33,43,.12)}.tip b{display:block}
-.osm{position:fixed;inset-inline-end:24px;bottom:12px;font-size:11px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
-.credit{position:fixed;inset-inline-start:32px;bottom:12px;z-index:5;margin:0}
-@media (max-width:820px){body{overflow:auto}.panel{position:relative;top:auto;inset-inline-start:auto;width:auto;margin:64px 16px 0;max-height:none}#map{position:relative;height:70vh}.legend{position:relative;inset:auto;margin:8px 16px}.top{top:14px}.credit,.osm{position:relative;inset:auto;margin:8px 16px}}
+.side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:440px;z-index:4;background:var(--card);border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+.shead{padding:24px 26px 0}
+.kick{display:flex;gap:10px;align-items:center;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.kick i{width:24px;height:2px;background:var(--amber)}html[lang=ar] .kick{letter-spacing:0;font-size:13px}
+h2{font:700 26px/1.12 var(--serif);letter-spacing:-.01em;margin:0}html[lang=ar] h2{line-height:1.45;letter-spacing:0}
+.tabs{display:flex;gap:2px;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;color:var(--ink3);font:600 13px var(--sans);padding:10px 4px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--amber)}
+.pane{flex:1;overflow:auto;padding:16px 26px 24px;display:none;scrollbar-width:thin}.pane.on{display:block}
+.big{font:700 64px/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.gauge{height:6px;border-radius:6px;background:var(--line);margin:12px 0 4px;overflow:hidden}.gauge i{display:block;height:100%;border-radius:6px;transition:width .6s,background .6s}
+.gscale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+.sub{color:var(--ink2);margin:8px 0 0;font-size:13.5px}
+.lab{font:600 11.5px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.pane>.lab:first-child{border-top:0;padding-top:0;margin-top:4px}html[lang=ar] .lab{letter-spacing:0;font-size:12.5px}
+.lab b{color:var(--amber);font-weight:600}
+.rank button{display:grid;grid-template-columns:52px 1fr 58px;gap:12px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);padding:7px 8px;background:none;color:var(--ink);font:600 13.5px var(--sans);cursor:pointer}
+.rank button:hover{background:var(--hl)}.rank button.on{background:var(--hl);box-shadow:inset 3px 0 0 var(--amber)}html[dir=rtl] .rank button.on{box-shadow:inset -3px 0 0 var(--amber)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;direction:ltr}html[dir=rtl] .bar{direction:rtl}.bar i{display:block;height:100%;border-radius:6px}
+.rank em,.num{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.facts div{border-top:1px solid var(--line);padding:9px 0;font-size:12.5px;color:var(--ink2)}
+.facts b{display:block;font:700 19px var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-inline-start:2px solid var(--amber);font-size:12.5px;color:var(--ink2);padding:2px 12px;margin:16px 0 0}.note a{color:var(--amber)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--chip);color:var(--ink2);font:600 12.5px var(--sans);cursor:pointer}
+.opts button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:10px 2px;font:600 13px var(--sans);display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--ink3);font-weight:500;font-size:16px}details[open] summary::after{content:"–"}
+summary small{color:var(--ink3);font-weight:500;margin-inline-start:auto;margin-inline-end:10px}
+.li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink2)}
+.li:hover{background:var(--hl)}.li.on{color:var(--ink);background:var(--hl)}
+.li .sw{width:26px;height:12px;border-radius:3px;flex:none;border:1px solid var(--line)}
+.li input{accent-color:#f6a623;margin:0}
+.li small{margin-inline-start:auto;color:var(--ink3);font-variant-numeric:tabular-nums}
+.live{font:600 10px var(--sans);letter-spacing:.08em;color:#fff;background:#e0301e;border-radius:4px;padding:1px 5px;margin-inline-start:6px;white-space:nowrap}
+.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-inline-end:4px;vertical-align:1px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.rng{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink3);margin-top:10px}.rng input{flex:1;accent-color:#f6a623}
+.grp{margin:14px 0 4px;font:600 12px var(--sans);color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.grp span{color:var(--ink3);font-weight:500}
+.crit{display:grid;grid-template-columns:34px 1fr 64px 44px;gap:8px;align-items:center;padding:6px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.crit:hover{background:var(--hl)}.crit.on{background:var(--hl);color:var(--ink)}.crit b{color:var(--ink);font-weight:700}
+.crit .bar i{background:#f6a623}
+.cr{display:flex;gap:12px;margin:4px 0 6px}.cr div{flex:1;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink2)}
+.cr b{display:block;font:700 22px var(--serif);color:var(--ink)}
+.mx{display:grid;grid-template-columns:22px repeat(5,1fr);gap:4px;direction:ltr}
+.mx .c{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font:700 16px var(--serif);color:#fff;cursor:pointer;border:2px solid transparent;transition:transform .15s}
+.mx .c:hover{transform:scale(1.05)}.mx .c.on{border-color:var(--ink)}.mx .c.z{opacity:.35}
+.mx .ax{font-size:11px;color:var(--ink3);display:grid;place-items:center}
+.axl{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:6px}
+.reg{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.reg td,.reg th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.reg th{color:var(--ink3);font-weight:600;font-size:11px}.reg .s{font-weight:700;color:#fff;border-radius:6px;padding:2px 6px;display:inline-block;min-width:26px;text-align:center}
+.sfoot{border-top:1px solid var(--line);padding:12px 26px}
+.top{position:fixed;top:18px;inset-inline-end:24px;z-index:6;display:flex;gap:20px;align-items:center;font:500 14px var(--sans);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+html[dir=rtl] .top{padding:6px 18px 6px 8px}
+.top a{color:var(--ink2);text-decoration:none}.top a:hover{color:var(--ink)}.top a.h{color:var(--ink);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}
+html[lang=ar] .top a.h{letter-spacing:0;text-transform:none;font-size:14px}
+.top #langb{border:0;background:none;font:500 14px var(--sans);color:var(--ink2);cursor:pointer}
+.legend{position:fixed;inset-inline-end:24px;bottom:36px;z-index:3;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:12px;width:260px;max-height:calc(100% - 130px);overflow:auto;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+.legend .t{font-weight:700;color:var(--ink);margin:0 0 6px}.legend .blk+.blk{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.legend .r{display:flex;align-items:center;gap:8px;margin:3px 0;color:var(--ink2)}.legend i{width:16px;height:11px;display:inline-block;border-radius:3px;flex:none}
+.legend .grad{height:10px;border-radius:5px;margin:4px 0 3px}.legend .gl{display:flex;justify-content:space-between;color:var(--ink3);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.4;z-index:8;opacity:0;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.tip b{display:block}
+.osm{position:fixed;inset-inline-end:24px;bottom:10px;font-size:10.5px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
+image.px{image-rendering:pixelated}
+@media (max-width:820px){body{overflow:auto}.side{position:relative;width:auto;height:auto;border:0}.pane{overflow:visible}
+ #map{position:relative;height:72vh}.legend{position:relative;inset:auto;margin:8px 16px;width:auto}.top{position:relative;inset:auto;margin:12px 16px 0;flex-wrap:wrap;gap:14px;border-radius:16px}.osm{position:relative;inset:auto;margin:8px 16px}.shead,.pane,.sfoot{padding-inline:16px}}
 </style>
 </head>
 <body>
-<svg id="map" role="img" aria-label="Interactive map of Dibba Al Fujairah"></svg>
 <div class="top"><a class="h" href="../" id="home"></a><a href="../story/" id="nStory"></a><a href="../data/" id="nData"></a><a href="../paper/" id="nPaper"></a><button id="langb" type="button"></button></div>
-<aside class="panel">
-  <h2 id="ttl"></h2>
-  <div><span class="big" id="big">–</span></div>
+<aside class="side">
+ <div class="shead"><p class="kick"><i></i><span id="kick"></span></p><h2 id="ttl"></h2>
+  <nav class="tabs" id="tabs"></nav></div>
+ <section class="pane on" id="p-sites">
+  <div class="big" id="big">–</div><div class="gauge"><i id="gauge"></i></div><div class="gscale"><span>0</span><span id="gmax"></span></div>
   <p class="sub" id="sub"></p>
-  <p class="lab" id="lSite"></p><div class="seg" id="sites"></div>
-  <p class="lab" id="lLayer"></p><div class="seg" id="layers"></div>
-  <div class="facts" id="facts"></div>
+  <p class="lab"><span id="lSite"></span></p><div class="rank" id="sites"></div>
+  <p class="lab"><span id="lFacts"></span></p><div class="facts" id="facts"></div>
   <p class="note" id="note"></p>
+ </section>
+ <section class="pane" id="p-layers">
+  <p class="lab"><span id="lHex"></span></p><div class="opts" id="hexopts"></div>
+  <p class="lab"><span id="lRas"></span><b id="rasName"></b></p><div id="rasters"></div>
+  <div class="rng"><span id="lOp"></span><input type="range" id="op" min="0.2" max="1" step="0.05" value="0.85"></div>
+  <p class="lab"><span id="lLive"></span></p><div id="lives"></div>
+  <p class="lab"><span id="lVec"></span></p><div id="vectors"></div>
+ </section>
+ <section class="pane" id="p-ahp">
+  <div class="cr"><div><b id="crv"></b><span id="crl"></span></div><div><b>18 · 8</b><span id="ncl"></span></div></div>
+  <p class="sub" id="ahpnote"></p>
+  <div id="ahp"></div>
+ </section>
+ <section class="pane" id="p-risk">
+  <p class="sub" id="risknote"></p>
+  <p class="lab"><span id="lMx"></span><b id="mxsel"></b></p>
+  <div class="mx" id="mx"></div><p class="axl" id="axl"></p>
+  <p class="lab"><span id="lReg"></span></p><table class="reg" id="reg"></table>
+ </section>
+ <div class="sfoot" id="credit"></div>
 </aside>
+<svg id="map" role="img" aria-label="Interactive map of Dibba Al Fujairah"></svg>
 <div class="legend" id="legend"></div>
-<p class="credit" id="credit"></p><p class="osm" id="osm"></p>
+<p class="osm" id="osm"></p>
 <div class="tip" id="tip"></div>
 <script>
-const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),Lq=AR?"?lang=ar":"";
+const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),Lq=AR?"?lang=ar":"",fint=DB.fint;
 q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
-[["#home","Dibba cement plant relocation","إعادة توطين مصنع الإسمنت في دبا","../"],["#nStory","Story","العرض السردي","../story/"],["#nData","Data","البيانات","../data/"],["#nPaper","Paper","الورقة البحثية","../paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+Lq});
-q("#ttl").textContent=T("Where should the plant go?","تقييم مواقع إعادة التوطين");
-q("#lSite").textContent=T("Place the plant at","موقع المصنع");q("#lLayer").textContent=T("Map layer","طبقة الخريطة");
+[["#home","Dibba · Cement relocation","دبا · إعادة توطين مصنع الإسمنت","../"],["#nStory","Story","العرض السردي","../story/"],["#nData","Data","البيانات","../data/"],["#nPaper","Paper","الورقة البحثية","../paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+Lq});
+const TX={kick:["Interactive GIS map","الخريطة التفاعلية"],ttl:["Where should the plant go?","تقييم مواقع إعادة التوطين"],lSite:["01 · Place the plant at · residents in dust zone","01 · موقع المصنع · السكان داخل نطاق الغبار"],
+ lFacts:["02 · Site facts","02 · خصائص الموقع"],lHex:["Hexagon analysis (400 m)","التحليل بالخلايا السداسية (400 م)"],lRas:["Raster layers (30 m)","الطبقات الشبكية (30 م)"],lOp:["Opacity","الشفافية"],
+ lLive:["Live satellite layers","طبقات الأقمار الصناعية المحدَّثة"],lVec:["Vector layers","الطبقات الخطية والمساحية"],crl:["AHP consistency ratio (CR < 0.10)","نسبة الاتساق في عملية التحليل الهرمي (CR < 0.10)"],
+ ncl:["criteria · groups","معيارًا · مجموعات"],ahpnote:["Each criterion is rescaled from 0 (worst) to 1 (best) and weighted by hierarchical AHP. Select a criterion to map its 30-m raster.","وُحِّد كل معيار على مقياس من 0 (الأسوأ) إلى 1 (الأفضل) ورُجِّح بعملية التحليل الهرمي. اختر معيارًا لعرض طبقته الشبكية بدقة 30 م."],
+ risknote:["Each 400-m hexagon is placed on a 5 × 5 matrix: likelihood = wind-weighted exposure class, severity = population class. Select a cell to highlight its hexagons on the map.","تُصنَّف كل خلية سداسية (400 م) على مصفوفة 5 × 5: الاحتمالية = فئة التعرّض المرجَّح بالرياح، والشدة = فئة الكثافة السكانية. اختر خانة لإبراز خلاياها على الخريطة."],
+ lMx:["Hexagon risk matrix · count of hexagons","مصفوفة مخاطر الخلايا · عدد الخلايا"],axl:["severity (population class) →  ·  ↑ likelihood (exposure class)","الشدة (فئة السكان) ←  ·  ↑ الاحتمالية (فئة التعرّض)"],lReg:["Risk register · status quo → relocation","سجل المخاطر · الوضع الراهن ← النقل"]};
+Object.entries(TX).forEach(([k,v])=>{const el=q("#"+k);if(el)el.textContent=T(...v)});
+q("#gmax").textContent=T("2,900 · today","2,900 · الوضع الراهن");
 q("#note").innerHTML=T("Dust zone = 3 km all round + 5 km downwind in ERA5 sectors with ≥ 10% of hours. No site inside Dibba reaches zero; the dust-free permanent site P1 lies 35 km inland, in Ras Al Khaimah (<a href='../story/#step-13'>story, step 13</a>).",
   "نطاق الغبار = 3 كم في جميع الاتجاهات + 5 كم في قطاعات الرياح التي تبلغ نسبة هبوبها ≥ 10% من الساعات. لا يحقق أي موقع داخل دبا قيمة صفرية، ويقع الموقع الدائم P1 الخالي من تأثير الغبار على بُعد 35 كم في المناطق الداخلية لإمارة رأس الخيمة (<a href='../story/?lang=ar#step-13'>العرض السردي، المرحلة 13</a>).");
 DB.sig(q("#credit"));
+const TABS=[["sites","Sites","المواقع"],["layers","Layers","الطبقات"],["ahp","AHP criteria","معايير AHP"],["risk","Risk matrix","مصفوفة المخاطر"]];
+q("#tabs").innerHTML=TABS.map(([v,e,a],i)=>`<button type="button" data-v="${v}" class="${i?"":"on"}">${T(e,a)}</button>`).join("");
+function tab(v){q("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+v))}
+q("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>tab(b.dataset.v));
+
+const RCOL=v=>v>=1000?C.RD:v>=250?C.OR:v>=50?C.YE:v>0?C.GL:C.GD;
+const CATC=s=>s===0?"#cfd6dc":s<=4?C.GD:s<=9?C.YE:s<=14?C.OR:C.RD;
+const imp=p=>p<1?0:Math.min(5,1+[10,50,200,800].filter(t=>p>=t).length);
 const SITES=["Existing","A1","A2","A3","D1","D2","D3","D4","D5"];
-const LAYERS=[["R","Dust reach","مدى وصول الغبار"],["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["K","Risk","المخاطر"],["P","Population","السكان"]];
-let D,site="Existing",layer="R",svg,proj,path,gMap,gHex,gZone,gFac,tg,W,H,zt=d3.zoomIdentity;
-const POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];const popc=d3.scaleThreshold().domain([1,25,100,400]).range(DB.theme()==="light"?POPL:POPD);
-addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);LEG.P[1]=popc.range().slice(1);if(gHex)paint()});
-const FILL={R:h=>h.f>.25?DB.rcol(h.rc):"#e4e7ea",E:h=>DB.ecol(h.ec),S:h=>DB.scol(h.sc),K:h=>DB.kcol(h.k),P:h=>popc(h.p)};
-const LEG={R:[T("Residents in dust zone of a plant here","عدد السكان داخل نطاق الغبار لمصنع في هذه الخلية"),DB.RAMP,["0","1–50","50–250","250–1,000","> 1,000"]],
+const HEX=[["R","Dust reach","مدى وصول الغبار"],["E","Exposure","التعرّض"],["S","Suitability","الملاءمة المكانية"],["K","Risk","المخاطر"],["P","Population","السكان"],["0","Off","إيقاف"]];
+const GRP={model:["Model outputs","مخرجات النموذج"],veg:["Vegetation · Sentinel-2 2025","الغطاء النباتي · Sentinel-2 لعام 2025"],terrain:["Terrain","التضاريس"],lulc:["Land cover & population","الغطاء الأرضي والسكان"],
+ infra:["Infrastructure","البنية التحتية"],recept:["Sensitive receptors","المستقبِلات الحساسة"],env:["Environment & hydrology","البيئة والهيدرولوجيا"],ahp:["AHP criteria (0–1)","معايير AHP (0–1)"],vmodel:["Model & sites","النموذج والمواقع"]};
+const GIBS=lay=>`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${lay}/default/{t}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png`;
+function modisDate(back){const d=new Date(Date.now()-864e5*(10+8*back));const y=d.getUTCFullYear(),j=Math.floor((d-Date.UTC(y,0,1))/864e5);const p=Math.floor(j/8)*8;return new Date(Date.UTC(y,0,1+p)).toISOString().slice(0,10)}
+const VEGL=["#c8a97e","#e8dcb0","#b7d77a","#5aa83c","#1c6b2a"];
+const LIVE=[{id:"img",en:"Satellite imagery (Esri World Imagery)",ar:"صور الأقمار الصناعية (Esri World Imagery)",url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",mz:18},
+ {id:"mndvi",en:"MODIS NDVI · latest 8-day (NASA GIBS)",ar:"مؤشر NDVI من MODIS · أحدث تركيب 8 أيام (NASA GIBS)",url:GIBS("MODIS_Terra_NDVI_8Day"),mz:9,time:1},
+ {id:"mevi",en:"MODIS EVI · latest 8-day (NASA GIBS)",ar:"مؤشر EVI من MODIS · أحدث تركيب 8 أيام (NASA GIBS)",url:GIBS("MODIS_Terra_EVI_8Day"),mz:9,time:1}];
+
+let D,CAT,site="Existing",hexMode="R",ras=null,live=null,vecOn=new Set(["roads","park"]),mxSel=null,svg,proj,path,gMap,gLive,gRas,gHex,gVec,gZone,gFac,tg,W,H,zt=d3.zoomIdentity,liveBack=0;
+const VEC={},POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];
+const popc=d3.scaleThreshold().domain([1,25,100,400]).range(DB.theme()==="light"?POPL:POPD);
+const H0=()=>DB.theme()==="light"?"#e6eaee":"#16212a";
+const FILL={R:h=>h.f>.25?DB.rcol(h.rc):H0(),E:h=>h.ec?DB.ecol(h.ec):H0(),S:h=>h.sc?DB.scol(h.sc):H0(),K:h=>h.k?DB.kcol(h.k):H0(),P:h=>popc(h.p)};
+const HLEG={R:[T("Residents in dust zone of a plant here","السكان داخل نطاق الغبار لمصنع في هذه الخلية"),DB.RAMP,["0","1–50","50–250","250–1,000","> 1,000"]],
  E:[T("Exposure class today","فئة التعرّض في الوضع الراهن"),DB.RAMP,[T("1 very low","1 منخفض جدًا"),"2","3","4",T("5 very high","5 مرتفع جدًا")]],
  S:[T("Suitability class","فئة الملاءمة"),DB.SUIT.slice().reverse(),[T("5 very high","5 مرتفعة جدًا"),"4","3","2",T("1 very low","1 منخفضة جدًا")]],
  K:[T("Risk category (exposure × people)","فئة المخاطر (التعرّض × السكان)"),[C.GD,C.YE,C.OR,C.RD],[T("Low","منخفضة"),T("Medium","متوسطة"),T("High","مرتفعة"),T("Very high","مرتفعة جدًا")]],
- P:[T("Residents per hexagon","عدد السكان في الخلية"),popc.range().slice(1),["1–25","25–100","100–400","> 400"]]};
-function seg(el,items,cur,cb){el.innerHTML=items.map(([v,e,a])=>`<button type="button" data-v="${v}" class="${v===cur?"on":""}">${T(e,a)}</button>`).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));cb(b.dataset.v)})}
-const tipEl=q("#tip");function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;tipEl.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tipEl.style.top=(e.clientY+14)+"px"}function untip(){tipEl.style.opacity=0}
-function update(){
-  const s=D.byId[site],ex=D.byId.Existing;q("#big").textContent=DB.fint(s.rr);
-  const red=1-s.rr/ex.rr;q("#big").style.borderColor=s.rr>=1000?C.RD:s.rr>=250?C.OR:s.rr>=50?C.YE:C.GD;
-  q("#sub").innerHTML=T(`residents inside the dust zone of a plant at <b>${s.en}</b>`,`نسمة داخل نطاق الغبار لمصنع في <b>${s.ar}</b>`)+(site!=="Existing"?` · <b>${red>=0?"−":"+"}${Math.abs(Math.round(red*100))}%</b> ${T("vs today","مقارنة بالوضع الراهن")}`:"");
-  const f=[[T("Suitability S","درجة الملاءمة S"),s.S??"–"],[T("Slope","الانحدار"),(s.slope??"–")+" %"],
-    [T("Distance from Ghob","المسافة من غب"),site==="Existing"?"–":(s.dist??d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
-    s.kind==="alt"?[T("Exposure index change","التغير في مؤشر التعرّض"),"−"+s.peir+"%"]:s.kind==="existing"?[T("Residents within 5 km","السكان ضمن 5 كم"),DB.fint(s.p5)]:[T("Worst point of footprint","أعلى قيمة داخل الموقع"),DB.fint(s.rw)+" "+T("res.","نسمة")]];
-  q("#facts").innerHTML=f.map(([a,b])=>`<div><b dir="ltr" style="unicode-bidi:isolate">${b}</b>${a}</div>`).join("");
+ P:[T("Residents per hexagon","عدد السكان في الخلية"),null,["1–25","25–100","100–400","> 400"]]};
+addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);if(gHex){paintHex();legend()}});
+const tipEl=q("#tip");function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;tipEl.style.left=Math.min(e.clientX+14,innerWidth-290)+"px";tipEl.style.top=(e.clientY+14)+"px"}function untip(){tipEl.style.opacity=0}
+const ltr=v=>`<span dir="ltr" style="unicode-bidi:isolate">${v}</span>`;
+
+function tileLayer(g,url,maxZ,t,time){
+  t=t||d3.zoomIdentity;const S=proj.scale(),[tx,ty]=proj.translate();const Wd=2*Math.PI*S*t.k;
+  const z=Math.max(0,Math.min(maxZ,Math.ceil(Math.log2(Wd/256)))),n=2**z,ts=Wd/n;
+  const ox=t.k*(tx-Math.PI*S)+t.x,oy=t.k*(ty-Math.PI*S)+t.y,L=[];
+  for(let i=Math.floor(-ox/ts);i<=Math.floor((W-ox)/ts);i++)for(let j=Math.floor(-oy/ts);j<=Math.floor((H-oy)/ts);j++){if(j<0||j>=n)continue;L.push({k:`${z}/${i}/${j}`,z,x:((i%n)+n)%n,y:j,i})}
+  const bs=ts/t.k,bx=tx-Math.PI*S,by=ty-Math.PI*S,u=d=>url.replace("{z}",d.z).replace("{x}",d.x).replace("{y}",d.y).replace("{t}",time||"");
+  g.selectAll("image").data(L,d=>d.k).join(e=>e.append("image").attr("href",u).attr("preserveAspectRatio","none")
+      .on("error",()=>{if(time&&liveBack<5){liveBack++;drawLive(true);legend()}}))
+    .attr("x",d=>bx+d.i*bs-.25/t.k).attr("y",d=>by+d.y*bs-.25/t.k).attr("width",bs+.5/t.k).attr("height",bs+.5/t.k)}
+function drawLive(reset){if(reset)gLive.selectAll("*").remove();if(!live){gLive.selectAll("*").remove();return}
+  const L=LIVE.find(x=>x.id===live);tileLayer(gLive,L.url,L.mz,zt,L.time?modisDate(liveBack):null)}
+
+function drawRas(){gRas.selectAll("*").remove();const R=ras&&CAT.rasters.find(r=>r.id===ras);q("#rasName").textContent=R?R.id.replace("crit_",""):"";
+  document.querySelectorAll("[data-ras]").forEach(el=>el.classList.toggle("on",el.dataset.ras===(ras||"")));if(!R)return legend();
+  const [x0,y0]=proj([R.b[0],R.b[3]]),[x1,y1]=proj([R.b[2],R.b[1]]);
+  gRas.append("image").attr("href","../data/"+R.src).attr("x",x0).attr("y",y0).attr("width",x1-x0).attr("height",y1-y0).attr("preserveAspectRatio","none")
+   .attr("class",R.kind==="k"?"px":null).style("opacity",+q("#op").value);legend()}
+q("#op").oninput=()=>gRas.selectAll("image").style("opacity",+q("#op").value);
+
+const inSel=h=>mxSel&&h.ec===mxSel[0]&&imp(h.p)===mxSel[1];
+function paintHex(){gHex.style("display",hexMode==="0"?"none":null);if(hexMode!=="0")gHex.selectAll("path").attr("fill",FILL[hexMode]);
+  const EMP={R:h=>h.f<=.25,E:h=>!h.ec,S:h=>!h.sc,K:h=>!h.k,P:h=>h.p<1}[hexMode]||(()=>0);
+  gHex.selectAll("path").attr("fill-opacity",h=>mxSel?(inSel(h)?.95:(ras||live?0:.12)):(EMP(h)?(ras||live?0:.3):(ras||live?.5:.9)))
+   .attr("stroke-opacity",h=>inSel(h)?1:(EMP(h)&&(ras||live)?0:1))
+   .attr("stroke-width",h=>inSel(h)?1.8:.4).style("stroke",h=>inSel(h)?"var(--ink)":"var(--bg)");
+  gHex.selectAll("path").filter(inSel).raise();
+  q("#hexopts").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===hexMode));legend()}
+
+async function loadVec(id){if(VEC[id])return VEC[id];const V=CAT.vectors.find(v=>v.id===id);VEC[id]=await (await fetch("../data/"+V.src)).json();return VEC[id]}
+const pt=f=>{const c=f.geometry.coordinates;return proj(Array.isArray(c[0])?c[0]:c)};
+async function drawVec(){for(const V of CAT.vectors){let g=gVec.select(`#v-${V.id}`);if(!vecOn.has(V.id)){g.remove();continue}
+   if(!g.empty())continue;const J=await loadVec(V.id);if(!vecOn.has(V.id)||!gVec.select(`#v-${V.id}`).empty())continue;g=gVec.append("g").attr("id","v-"+V.id);const s=V.s;
+   const name=f=>`<b>${T(V.en,V.ar)}</b>${Object.entries(f.properties||{}).filter(([k,v])=>v!=null&&v!=="").map(([k,v])=>`${k}: ${typeof v==="number"?Math.round(v*100)/100:v}`).join("<br>")}`;
+   if(s.t==="point")g.selectAll("circle").data(J.features).join("circle").attr("class","pt").attr("cx",f=>pt(f)[0]).attr("cy",f=>pt(f)[1])
+       .attr("data-r",f=>s.r?Math.max(2.2,Math.sqrt(f.properties[s.r]||1)*1.4):4.5)
+       .attr("fill",f=>typeof s.c==="object"?(s.c[f.properties.type]||"#888"):s.c).style("stroke","var(--bg)").attr("stroke-width",1).attr("vector-effect","non-scaling-stroke").attr("fill-opacity",.9)
+       .on("pointermove",(e,f)=>tip(e,name(f))).on("pointerleave",untip);
+   else g.selectAll("path").data(J.features).join("path").attr("d",path).attr("vector-effect","non-scaling-stroke")
+       .attr("fill",s.t==="line"?"none":s.c).attr("fill-opacity",s.t==="line"?null:s.o).attr("stroke",s.t==="line"?s.c:(s.line?s.c:"none"))
+       .style("stroke",V.id==="footprints"?"var(--ink)":null)
+       .attr("stroke-width",f=>s.t==="line"?(typeof s.w==="object"?(s.w[f.properties.class]||1):s.w):(s.line||0)).attr("stroke-dasharray",s.dash||null).attr("stroke-linecap","round")
+       .on("pointermove",(e,f)=>tip(e,name(f))).on("pointerleave",untip)}
+  ["wadis","exclmask","park","farms","industry","water","settle","bldg","greenbelts","footprints","power","roads","vegbelts","schools"].forEach(id=>{const g=gVec.select("#v-"+id);if(!g.empty())g.raise()});scalePts();legend()}
+function scalePts(){gVec.selectAll("circle.pt").attr("r",function(){return +this.dataset.r/Math.sqrt(zt.k)})}
+
+function sw(v){const s=v.s,c=typeof s.c==="object"?Object.values(s.c)[0]:s.c;return s.t==="line"?`background:none;border:0;border-top:3px ${s.dash?"dashed":"solid"} ${c};height:0;margin-top:2px`:s.t==="point"?`background:${c};border-radius:50%;width:11px;height:11px`:`background:${c};opacity:${Math.max(.5,s.o)}`}
+function legend(){if(!CAT)return;let h="";
+  if(hexMode!=="0"){const [t,c,l]=HLEG[hexMode];const cc=c||popc.range().slice(1);h+=`<div class="blk"><div class="t">${t}</div>`+cc.map((x,i)=>`<div class="r"><i style="background:${x}"></i>${ltr(l[i])}</div>`).join("")+"</div>"}
+  const R=ras&&CAT.rasters.find(r=>r.id===ras);
+  if(R)h+=`<div class="blk"><div class="t">${T(R.en,R.ar)}</div>`+(R.kind==="c"?`<div class="grad" style="background:linear-gradient(90deg,${R.stops.join(",")})"></div><div class="gl" dir="ltr"><span>${R.lab[0]}</span><span>${R.lab[1]}</span></div>`+(R.w?`<div class="r" style="margin-top:6px">${T("AHP global weight","الوزن الكلي في AHP")}: <b>${ltr((R.w*100).toFixed(1)+"%")}</b></div>`:""):R.cls.map(c=>`<div class="r"><i style="background:${c.c}"></i>${T(c.en,c.ar)}</div>`).join(""))+"</div>";
+  const L=live&&LIVE.find(x=>x.id===live);
+  if(L)h+=`<div class="blk"><div class="t">${T(L.en,L.ar)}</div>`+(L.time?`<div class="grad" style="background:linear-gradient(90deg,${VEGL.join(",")})"></div><div class="gl" dir="ltr"><span>low</span><span>high</span></div><div class="r">${T("8-day composite from","تركيب 8 أيام يبدأ في")} ${ltr(modisDate(liveBack))} · 250 m</div>`:`<div class="r">${T("Live imagery service","خدمة صور حيّة")}</div>`)+"</div>";
+  const vs=CAT.vectors.filter(v=>vecOn.has(v.id));
+  if(vs.length)h+=`<div class="blk"><div class="t">${T("Vector layers","الطبقات الخطية والمساحية")}</div>`+vs.map(v=>`<div class="r"><i style="${sw(v)}"></i>${T(v.en,v.ar)}</div>`).join("")+"</div>";
+  h+=`<div class="blk"><div class="r"><svg width="16" height="14"><rect x="1" y="1" width="12" height="12" fill="${C.blue}"/></svg>${T("existing plant","المصنع الحالي")}</div><div class="r"><svg width="16" height="14"><path d="${d3.symbol(d3.symbolStar,60)()}" transform="translate(8,7)" fill="${C.rec}"/></svg>${T("candidate site","موقع مرشح")}</div></div>`;
+  q("#legend").innerHTML=h}
+
+function update(){const s=D.byId[site],ex=D.byId.Existing;q("#big").textContent=fint(s.rr);const g=q("#gauge");g.style.width=Math.max(1.5,s.rr/ex.rr*100)+"%";g.style.background=RCOL(s.rr);
+  const red=1-s.rr/ex.rr;q("#sub").innerHTML=T(`residents inside the dust zone of a plant at <b>${s.en}</b>`,`نسمة داخل نطاق الغبار لمصنع في <b>${s.ar}</b>`)+(site!=="Existing"?` · <b>${ltr((red>=0?"−":"+")+Math.abs(Math.round(red*100))+"%")}</b> ${T("vs today","مقارنة بالوضع الراهن")}`:"");
+  const f=[[T("Suitability S","درجة الملاءمة S"),s.S??"–"],[T("Slope","الانحدار"),(s.slope??"–")+" %"],[T("Distance from Ghob","المسافة من غب"),site==="Existing"?"–":(d3.geoDistance(s.xy,ex.xy)*6371).toFixed(1)+" km"],
+    s.kind==="alt"?[T("Exposure index change","التغير في مؤشر التعرّض"),"−"+s.peir+"%"]:s.kind==="existing"?[T("Residents within 5 km","السكان ضمن 5 كم"),fint(s.p5)]:[T("Worst point of footprint","أعلى قيمة داخل الموقع"),fint(s.rw)]];
+  q("#facts").innerHTML=f.map(([a,b])=>`<div><b>${ltr(b)}</b>${a}</div>`).join("");
+  q("#sites").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===site));
   gZone.selectAll("*").remove();
   if(site!=="Existing")gZone.append("path").datum(D.zones.Existing).attr("d",path).attr("fill","none").attr("stroke",C.RD).attr("stroke-width",1.5).attr("stroke-dasharray","5 4").attr("vector-effect","non-scaling-stroke");
-  gZone.append("path").datum(D.zones[site]).attr("d",path).attr("fill",site==="Existing"?C.RD:C.navy).attr("fill-opacity",.12).attr("stroke",site==="Existing"?C.RD:C.navy).attr("stroke-width",2.2).attr("vector-effect","non-scaling-stroke");
-  drawFac();
-}
-function paint(){gHex.selectAll("path").attr("fill",FILL[layer]);const [t,c,l]=LEG[layer];
-  q("#legend").innerHTML=`<div class="t">${t}</div>`+c.map((x,i)=>`<div class="r"><i style="background:${x}"></i><span dir="ltr" style="unicode-bidi:isolate">${l[i]}</span></div>`).join("")+
-   `<div class="r" style="margin-top:6px"><svg width="16" height="14"><rect x="1" y="1" width="12" height="12" fill="${C.blue}"/></svg>${T("existing plant","المصنع الحالي")}</div><div class="r"><svg width="16" height="14"><path d="${d3.symbol(d3.symbolStar,60)()}" transform="translate(8,7)" fill="${C.rec}"/></svg>${T("candidate site","موقع مرشح")}</div>`}
+  gZone.append("path").datum(D.zones[site]).attr("d",path).attr("fill",site==="Existing"?C.RD:"#3aa0ff").attr("fill-opacity",.1).attr("stroke",site==="Existing"?C.RD:"#3aa0ff").attr("stroke-width",2.2).attr("vector-effect","non-scaling-stroke");
+  drawFac()}
 function drawFac(){gFac.selectAll("*").remove();const k=zt.k;
   SITES.forEach(id=>{const s=D.byId[id];const [x,y]=proj(s.xy);const G=gFac.append("g").attr("transform",`translate(${x},${y}) scale(${1/k})`).style("cursor","pointer");
-    const sym=id==="Existing"?DB.plant(G,0,0,{size:15}):DB.star(G,0,0,{rec:1,area:id===site?420:240,col:id===site?C.navy:C.rec});
-    G.append("text").attr("x",12).attr("y",-10).style("font","700 13px var(--sans)").attr("fill",C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",4).text(id==="Existing"?"Ghob":id);
-    G.on("click",()=>{site=id;q("#sites").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===id));update()})
-     .on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${T("Residents in dust zone","عدد السكان داخل نطاق الغبار")}: ${DB.fint(s.rr)}`)).on("pointerleave",untip)})}
-DB.load("../").then(d=>{D=d;svg=d3.select("#map");const r=svg.node().getBoundingClientRect();W=r.width;H=r.height;
-  const mob=W<=820,bx=mob?[[10,10],[W-10,H-10]]:(AR?[[60,70],[W-440,H-60]]:[[440,70],[W-270,H-60]]);
+    if(id==="Existing")DB.plant(G,0,0,{size:15});else DB.star(G,0,0,{rec:1,area:id===site?420:240,col:id===site?"#3aa0ff":C.rec});
+    G.append("text").attr("x",12).attr("y",-10).style("font","700 13px var(--sans)").style("fill","var(--ink)").style("stroke","var(--bg)").attr("paint-order","stroke").attr("stroke-width",4).text(id==="Existing"?T("Ghob","غب"):id);
+    G.on("click",()=>{site=id;update()}).on("pointermove",e=>tip(e,`<b>${AR?s.ar:s.en}</b>${T("Residents in dust zone","السكان داخل نطاق الغبار")}: ${fint(s.rr)}`)).on("pointerleave",untip)})}
+
+function buildPanels(){
+  q("#sites").innerHTML=SITES.map(id=>{const s=D.byId[id];return `<button type="button" data-v="${id}"><span>${id==="Existing"?T("Ghob","غب"):id}</span><span class="bar"><i style="width:${Math.max(2,s.rr/2900*100)}%;background:${RCOL(s.rr)}"></i></span><em>${fint(s.rr)}</em></button>`}).join("");
+  q("#sites").querySelectorAll("button").forEach(b=>b.onclick=()=>{site=b.dataset.v;update()});
+  q("#hexopts").innerHTML=HEX.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
+  q("#hexopts").querySelectorAll("button").forEach(b=>b.onclick=()=>{hexMode=b.dataset.v;mxSel=null;q("#mx").querySelectorAll(".c").forEach(x=>x.classList.remove("on"));q("#mxsel").textContent="";paintHex()});
+  const grad=r=>r.kind==="c"?`linear-gradient(90deg,${r.stops.join(",")})`:`linear-gradient(90deg,${r.cls.map(c=>c.c).join(",")})`;
+  q("#rasters").innerHTML=`<div class="li" data-ras=""><span class="sw" style="background:none"></span>${T("No raster","بدون طبقة شبكية")}</div>`+["model","veg","terrain","lulc"].map((g,i)=>{const L=CAT.rasters.filter(r=>r.g===g);
+    return `<details ${i<2?"open":""}><summary>${T(...GRP[g])}<small>${L.length}</small></summary>`+L.map(r=>`<div class="li" data-ras="${r.id}"><span class="sw" style="background:${grad(r)}"></span>${T(r.en,r.ar)}</div>`).join("")+"</details>"}).join("")
+    +`<details><summary>${T(...GRP.ahp)}<small>18</small></summary>`+CAT.rasters.filter(r=>r.g==="ahp").map(r=>`<div class="li" data-ras="${r.id}"><span class="sw" style="background:${grad(r)}"></span>${T(r.en,r.ar)}<small>${ltr((r.w*100).toFixed(1)+"%")}</small></div>`).join("")+"</details>";
+  q("#lives").innerHTML=LIVE.map(L=>`<label class="li"><input type="radio" name="live" value="${L.id}">${T(L.en,L.ar)}${L.time?'<span class="live">LIVE</span>':""}</label>`).join("")+`<label class="li"><input type="radio" name="live" value="" checked>${T("None","بدون")}</label>`;
+  q("#lives").querySelectorAll("input").forEach(i=>i.onchange=()=>{live=i.value||null;liveBack=0;drawLive(true);paintHex()});
+  q("#vectors").innerHTML=[["infra","infra"],["recept","recept"],["env","env"],["model","vmodel"]].map(([g,k],i)=>{const L=CAT.vectors.filter(v=>v.g===g);return `<details ${i<2?"open":""}><summary>${T(...GRP[k])}<small>${L.length}</small></summary>`+
+    L.map(v=>`<label class="li"><input type="checkbox" value="${v.id}" ${vecOn.has(v.id)?"checked":""}><span class="sw" style="${sw(v)}"></span>${T(v.en,v.ar)}<small>${fint(v.n)}</small></label>`).join("")+"</details>"}).join("");
+  q("#vectors").querySelectorAll("input").forEach(i=>i.onchange=()=>{i.checked?vecOn.add(i.value):vecOn.delete(i.value);drawVec()});
+  q("#crv").textContent=D.ahp.CR;
+  const GAR={G1:"السكان والمستقبِلات الحساسة",G2:"الرياح",G3:"الغطاء النباتي",G4:"استخدامات الأراضي والغطاء الأرضي",G5:"الهيدرولوجيا والفيضانات",G6:"الجيولوجيا والمواد الخام",G7:"البنية التحتية",G8:"التضاريس"};
+  const mxw=Math.max(...CAT.rasters.filter(r=>r.g==="ahp").map(r=>r.w));
+  q("#ahp").innerHTML=D.ahp.groups.map(g=>{const code=g.n.split(" ")[0];const cs=CAT.rasters.filter(r=>r.g==="ahp"&&r.d===g.n);
+    return `<div class="grp">${code} · ${T(g.n.slice(code.length+1),GAR[code])}<span>${ltr((g.w*100).toFixed(1)+"%")}</span></div>`+cs.map(r=>
+      `<div class="crit" data-ras="${r.id}"><b>${r.id.replace("crit_","")}</b><span>${T(r.en,r.ar).split(" · ")[1]}</span><span class="bar"><i style="width:${r.w/mxw*100}%"></i></span><span class="num">${ltr((r.w*100).toFixed(1)+"%")}</span></div>`).join("")}).join("");
+  document.querySelectorAll("[data-ras]").forEach(el=>el.onclick=()=>{const id=el.dataset.ras||null;setRas(id);if(el.classList.contains("crit")&&hexMode!=="0"){hexMode="0";paintHex()}});
+  const M=D.hexRisk;let mh="";
+  for(let l=5;l>=1;l--){mh+=`<div class="ax">${l}</div>`;for(let i=1;i<=5;i++){const n=M[l-1][i-1];mh+=`<div class="c ${n?"":"z"}" data-l="${l}" data-i="${i}" style="background:${CATC(l*i)}" title="L${l} × S${i} = ${l*i}">${n||""}</div>`}}
+  mh+=`<div></div>`+[1,2,3,4,5].map(i=>`<div class="ax">${i}</div>`).join("");q("#mx").innerHTML=mh;
+  q("#mx").querySelectorAll(".c").forEach(c=>c.onclick=()=>{const k=[+c.dataset.l,+c.dataset.i];mxSel=mxSel&&mxSel[0]===k[0]&&mxSel[1]===k[1]?null:k;
+    q("#mx").querySelectorAll(".c").forEach(x=>x.classList.toggle("on",!!mxSel&&+x.dataset.l===mxSel[0]&&+x.dataset.i===mxSel[1]));
+    q("#mxsel").textContent=mxSel?`L${mxSel[0]} × S${mxSel[1]} = ${mxSel[0]*mxSel[1]}`:"";if(mxSel&&hexMode!=="K"){hexMode="K"}if(mxSel&&ras){ras=null;drawRas()}paintHex()});
+  const RAR={R1:"ترسّب الغبار في مدينة دبا (نظام الرياح الغربية)",R2:"نوبات انبعاث ناتجة عن أعطال الأفران أو المرشحات",R3:"الزحف العمراني نحو المصنع",R4:"تعرّض المدارس والمستشفيات",R5:"غبار حركة الشاحنات عبر التجمعات السكنية",R6:"فقدان الغطاء النباتي وبيئة الأودية"};
+  q("#reg").innerHTML=`<tr><th>ID</th><th>${T("Risk","الخطر")}</th><th>${T("Today","الراهن")}</th><th>${T("Moved","بعد النقل")}</th></tr>`+D.risk.map(r=>`<tr><td><b>${r.id}</b></td><td>${AR&&RAR[r.id]?RAR[r.id]:r.en}</td><td><span class="s" style="background:${CATC(r.s)}">${r.s}</span></td><td><span class="s" style="background:${CATC(r.r)}">${r.r}</span></td></tr>`).join("")}
+function setRas(id){ras=id||null;drawRas();paintHex()}
+
+Promise.all([DB.load("../"),fetch("../data/layers/layers.json").then(r=>r.json())]).then(([d,cat])=>{D=d;CAT=cat;svg=d3.select("#map");const r=svg.node().getBoundingClientRect();W=r.width;H=r.height;
+  const mob=W<=820,bx=mob?[[10,10],[W-10,H-10]]:(AR?[[300,80],[W-500,H-40]]:[[500,80],[W-300,H-40]]);
   proj=d3.geoMercator().fitExtent(bx,{type:"Feature",geometry:D.loc});path=d3.geoPath(proj);
-  const base=svg.append("g");gMap=svg.append("g");tg=DB.basemap(gMap,proj,path,D.loc,W,H,"g2");base.remove();
-  gHex=gMap.append("g");gHex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.4).attr("vector-effect","non-scaling-stroke").attr("fill-opacity",.9)
-    .on("pointermove",(e,h)=>tip(e,`<b>${h.z}</b>${DB.fint(h.p)} ${T("residents","نسمة")}<br>${T("Exposure class","فئة التعرض")}: ${h.ec||"–"} · ${T("suitability","الملاءمة المكانية")}: ${h.sc||T("excluded","مستبعدة")}<br>${T("Residents reached by a plant here","عدد السكان المتأثرين لو أُقيم المصنع هنا")}: ${h.f>.25?DB.fint(h.rr):T("not buildable","غير قابلة للبناء")}`)).on("pointerleave",untip);
-  gZone=gMap.append("g");gFac=gMap.append("g");
-  svg.call(d3.zoom().scaleExtent([1,12]).on("zoom",e=>{zt=e.transform;gMap.attr("transform",zt);DB.tiles(tg,proj,W,H,zt);tg.attr("transform",null);drawFac()}));
-  seg(q("#sites"),SITES.map(id=>[id,id==="Existing"?"Ghob":id,id==="Existing"?"غب":id]),site,v=>{site=v;update()});
-  seg(q("#layers"),LAYERS,layer,v=>{layer=v;paint()});
-  DB.credit(d3.select("#osm"));paint();update();window.READY=1});
+  gMap=svg.append("g");tg=DB.basemap(gMap,proj,path,D.loc,W,H,"g2");gLive=gMap.append("g");gRas=gMap.append("g");
+  gHex=gMap.append("g");gHex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).style("stroke","var(--bg)").attr("stroke-width",.4).attr("vector-effect","non-scaling-stroke")
+    .on("pointermove",(e,h)=>tip(e,`<b>${h.z}</b>${fint(h.p)} ${T("residents","نسمة")}<br>${T("Exposure class","فئة التعرّض")}: ${h.ec||"–"} · ${T("Suitability","الملاءمة")}: ${h.sc||T("excluded","مستبعدة")}<br>${T("Risk","المخاطر")}: L${h.ec||0} × S${imp(h.p)} = ${(h.ec||0)*imp(h.p)}<br>${T("Residents reached by a plant here","السكان المتأثرون لو أُقيم المصنع هنا")}: ${h.f>.25?fint(h.rr):T("not buildable","غير قابلة للبناء")}`)).on("pointerleave",untip);
+  gVec=gMap.append("g");gZone=gMap.append("g");gFac=gMap.append("g");
+  svg.call(d3.zoom().scaleExtent([1,14]).on("zoom",e=>{zt=e.transform;gMap.attr("transform",zt);DB.tiles(tg,proj,W,H,zt);if(live)drawLive();scalePts();drawFac()}));
+  buildPanels();DB.credit(d3.select("#osm"));paintHex();update();drawVec();
+  const h=location.hash.slice(1);if(["layers","ahp","risk"].includes(h))tab(h);window.READY=1});
 </script>
 </body>
 </html>
