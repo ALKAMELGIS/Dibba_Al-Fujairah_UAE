@@ -1,7 +1,7 @@
 # Moving a cement plant away from its dust · Dibba Al Fujairah, UAE
 
 **Spatial Decision Intelligence for Industrial Relocation: Assessing Environmental Exposure and Site Suitability for Cement Plant Siting in Dibba Al Fujairah, UAE**
-Mohamed A. Alkamel, Hassan Salem Al Yamahi, Awatf Al Dhanhani, Amna Al Kaabi, Mona Alyamahi, Saeed Alyamahi, Ahmed Ali, Roaa Gamar, Rami Abdullah, Huda Al Suraidi, Maryam Al Dhanhani
+Mohamed A. Alkamel, Mona Alyamahi, Ahmed Ali, Roaa Gamar, Rami Abdullah
 
 Mohamed A. Alkamel (Independent Researcher, Abu Dhabi; corresponding author) · Dibba Municipality · Parsons Corporation
 
